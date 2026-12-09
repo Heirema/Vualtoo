@@ -1,0 +1,165 @@
+<!--
+SPDX-License-Identifier: MPL-2.0
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vualtoo {{VERSION}}</title>
+  <link rel="stylesheet" href="./vualtoo/vualtoo.css">
+  <style>
+    body { margin: 0; color: #20252b; background: #fff; font-family: Arial, sans-serif; line-height: 1.6; }
+    .example-page { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: anywhere; }
+    .example-page h1, .example-page h2 { line-height: 1.25; }
+    .example-page h2 { margin-top: 2rem; }
+    .example-page a { color: #174e87; text-underline-offset: .15em; }
+    .example-page :focus-visible { outline: 3px solid #8e440b; outline-offset: 3px; }
+    .example-metadata { color: #4a5159; }
+    .example-language { margin-block: 1rem; }
+    .example-language select { font: inherit; max-width: 100%; margin-inline-start: .5rem; padding: .3rem; }
+    .example-mode-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .example-launcher { display: inline-block; margin: .5rem 0; }
+    .example-status { padding: .75rem; border: 1px solid #adb5bd; background: #f5f6f7; }
+    .example-table-wrap { overflow-x: auto; }
+    .example-table { width: 100%; border-collapse: collapse; }
+    .example-table caption { text-align: start; font-weight: bold; margin-bottom: .5rem; }
+    .example-table th, .example-table td { border: 1px solid #7d858d; padding: .6rem; text-align: start; }
+    .example-table thead { background: #eceff2; }
+    .example-figure { margin: 1.5rem 0; }
+    .example-figure svg { display: block; width: 100%; max-width: 36rem; height: auto; }
+    .example-figure figcaption { margin-top: .5rem; }
+    .example-page code, .example-page bdi { direction: ltr; unicode-bidi: isolate; }
+    .example-page code { font-size: .95em; }
+  </style>
+</head>
+<body>
+  <main class="example-page">
+    <h1 data-i18n="pageTitle">Vualtoo</h1>
+    <p class="example-metadata"><span data-i18n="versionLabel">Version</span> <bdi>{{VERSION}}</bdi> · <span data-i18n="editionLabel">edition</span> <span id="example-edition">{{EDITION}}</span></p>
+    <div class="example-language">
+      <label for="example-language" data-i18n="languageLabel">Language</label>
+      <select id="example-language"></select>
+    </div>
+    <p data-i18n="intro"></p>
+    <nav class="example-mode-links" id="example-modes">
+      <a id="example-full" href="?mode=full" data-i18n="tryFull">Full</a>
+      <a id="example-light" href="?mode=light" data-i18n="tryLight">Light</a>
+    </nav>
+    <p data-i18n="modeReload"></p>
+    <p id="integration-status" class="example-status" role="status" data-i18n="loading"></p>
+
+    <h2 data-i18n="openTitle"></h2>
+    <p data-i18n="openInstructions"></p>
+    <!-- Vualtoo inserts its embedded eye button into this empty container. -->
+    <div class="vualtoo-open example-launcher"></div>
+    <noscript><p lang="fr">Activez JavaScript pour utiliser Vualtoo.</p><p lang="en">Enable JavaScript to use Vualtoo.</p><p lang="de">Aktivieren Sie JavaScript, um Vualtoo zu verwenden.</p><p lang="es">Active JavaScript para usar Vualtoo.</p><p lang="ar" dir="rtl">فعّل JavaScript لاستخدام Vualtoo.</p></noscript>
+
+    <h2 data-i18n="textTitle"></h2>
+    <p data-i18n="paragraph1"></p>
+    <p data-i18n="paragraph2"></p>
+    <p data-i18n="paragraph3"></p>
+
+    <h2 data-i18n="tableTitle"></h2>
+    <div class="example-table-wrap">
+      <table class="example-table">
+        <caption data-i18n="caption"></caption>
+        <thead><tr><th scope="col" data-i18n="day"></th><th scope="col" data-i18n="activity"></th><th scope="col" data-i18n="duration"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="wednesday"></th><td data-i18n="seed"></td><td data-i18n="minutes45"></td></tr>
+          <tr><th scope="row" data-i18n="friday"></th><td data-i18n="watering"></td><td data-i18n="minutes30"></td></tr>
+          <tr><th scope="row" data-i18n="saturday"></th><td data-i18n="paths"></td><td data-i18n="hour1"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 data-i18n="imageTitle"></h2>
+    <figure class="example-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="sample-image-title sample-image-description">
+        <title id="sample-image-title" data-i18n="svgTitle">Trois jeunes plantes au jardin</title>
+        <desc id="sample-image-description" data-i18n="svgDescription">Sous un soleil jaune, trois tiges vertes avec des feuilles poussent dans une terre brune.</desc>
+        <rect width="640" height="240" fill="#dceff5"/>
+        <circle cx="555" cy="50" r="29" fill="#f2bd46"/>
+        <rect y="181" width="640" height="59" fill="#856449"/>
+        <path d="M165 191V98M320 191V70M475 191v-79" stroke="#345d37" stroke-width="9" fill="none"/>
+        <path d="M165 143c-46 0-57-32-57-32 40-6 57 13 57 32Zm0-29c2-29 37-41 37-41 3 30-10 42-37 41ZM320 115c-48 0-59-33-59-33 42-6 59 13 59 33Zm0 28c0-36 47-49 47-49 1 36-19 48-47 49ZM475 155c-45 0-57-33-57-33 41-6 57 13 57 33Zm0-30c3-29 38-41 38-41 2 29-11 42-38 41Z" fill="#4d8052"/>
+      </svg>
+      <figcaption data-i18n="imageCaption"></figcaption>
+    </figure>
+
+    <h2 data-i18n="siteTitle"></h2>
+    <p data-i18n="siteInstructions"></p>
+    <p><a id="example-installation" href="INSTALLATION.md" data-i18n="guideLink"></a> · <a id="example-documentation" href="README.md" data-i18n="readDocs"></a></p>
+  </main>
+
+  <script>
+    (function () {
+      const translations = {{EXAMPLE_I18N}};
+      const normalize = function (value) {
+        const language = String(value || '').toLowerCase().split(/[-_]/)[0];
+        return Object.prototype.hasOwnProperty.call(translations, language) ? language : 'en';
+      };
+      const params = new URLSearchParams(location.search);
+      const language = normalize(params.has('lang') ? params.get('lang') : navigator.language);
+      const text = translations[language];
+      const mode = params.get('mode') === 'light' ? 'light' : 'full';
+      document.documentElement.lang = language;
+      document.documentElement.dir = text.direction;
+      document.title = text.pageTitle + ' — Vualtoo {{VERSION}}';
+      document.querySelectorAll('[data-i18n]').forEach(function (element) {
+        element.textContent = text[element.dataset.i18n];
+      });
+      document.getElementById('example-edition').textContent = text['{{EDITION}}' === 'production' ? 'editionProduction' : 'editionDevelopment'];
+      document.getElementById('example-modes').setAttribute('aria-label', text.modeNav);
+      const selector = document.getElementById('example-language');
+      Object.keys(translations).forEach(function (code) {
+        const option = document.createElement('option');
+        option.value = code;
+        option.lang = code;
+        option.dir = translations[code].direction;
+        option.textContent = translations[code].localeName;
+        selector.appendChild(option);
+      });
+      selector.value = language;
+      document.getElementById('example-full').href = '?mode=full&lang=' + language;
+      document.getElementById('example-light').href = '?mode=light&lang=' + language;
+      document.getElementById('example-installation').href = 'documentation/' + language + '/INSTALLATION.md';
+      document.getElementById('example-documentation').href = 'documentation/' + language + '/README.md';
+      document.addEventListener('change', function (event) {
+        if (event.target.id !== 'example-language') return;
+        const address = new URL(location.href);
+        address.searchParams.set('lang', event.target.value);
+        address.searchParams.set('mode', mode);
+        location.assign(address.href);
+      });
+      window.vualtooExample = { language: language, mode: mode, text: text };
+    })();
+  </script>
+  <!-- Classic local script, after the content and launcher. -->
+  <script src="./vualtoo/{{SCRIPT_FILE}}"></script>
+  <script>
+    (function () {
+      const example = window.vualtooExample;
+      const text = example.text;
+      const status = document.getElementById('integration-status');
+      if (!window.Vualtoo) { status.textContent = text.loadError; return; }
+      window.vualtooReady = Vualtoo.createVualtoo({
+        mode: example.mode,
+        language: example.language,
+        persistence: true
+      });
+      window.vualtooReady.then(function (api) {
+        window.vualtoo = api;
+        const storage = api.state.persistenceActive ? text.storageOn : text.storageOff;
+        status.textContent = text.ready.replace('{mode}', example.mode === 'light' ? 'Light' : 'Full') + ' ' + storage;
+      }).catch(function (error) {
+        status.textContent = text.initError;
+        console.error(text.consoleInitError, error);
+      });
+    })();
+  </script>
+</body>
+</html>

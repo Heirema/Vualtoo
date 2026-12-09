@@ -1,0 +1,22 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+#vualtoo-help-box.vualtoo-keyboard-help{display:flex!important;flex-direction:column!important;gap:12px!important;max-height:calc(100vh - 40px)!important;overflow:hidden!important;box-sizing:border-box!important}
+#vualtoo-help-tabs{display:flex!important;gap:6px!important;flex:0 0 auto!important;border-bottom:1px solid #777!important;padding-bottom:6px!important}
+#vualtoo-help-tabs [role="tab"]{background:#fff!important;color:#111!important;border:1px solid #777!important;border-radius:4px!important;padding:8px 14px!important;font:700 16px Arial,sans-serif!important;cursor:pointer!important}
+#vualtoo-help-tabs [role="tab"][aria-selected="true"]{background:#dce9ff!important;color:#111!important;border-color:#005fcc!important;box-shadow:inset 0 -3px #005fcc!important}
+#vualtoo-help-box.vualtoo-keyboard-help [role="tabpanel"]{min-height:0!important;max-height:min(48vh,26rem)!important;overflow-y:auto!important;overscroll-behavior:contain!important;flex:1 1 auto!important;padding:4px 8px!important;text-align:start!important}
+#vualtoo-help-box.vualtoo-keyboard-help [role="tabpanel"][hidden]{display:none!important}
+#vualtoo-help-shortcuts table{width:100%!important;border-collapse:collapse!important;font-size:14px!important;line-height:1.5!important;color:#111!important;background:#fff!important}
+#vualtoo-help-shortcuts th,#vualtoo-help-shortcuts td{border-bottom:1px solid #ccc!important;padding:7px 8px!important;vertical-align:top!important;text-align:start!important;color:#111!important;background:transparent!important}
+#vualtoo-help-shortcuts kbd{display:inline-block!important;direction:ltr!important;unicode-bidi:isolate!important;font:12px/1.5 monospace!important;white-space:normal!important;color:#111!important;background:#f2f2f2!important;border:1px solid #aaa!important;border-radius:3px!important;padding:2px 4px!important}
+#vualtoo-help-shortcuts small{display:block!important;font-size:12px!important;color:#444!important}
+#vualtoo-help-shortcuts p{margin:4px 0 10px!important}
+#vualtoo-help-tabs [role="tab"]:focus-visible,#vualtoo-help-box.vualtoo-keyboard-help [role="tabpanel"]:focus-visible{outline:3px solid #005fcc!important;outline-offset:2px!important}
+#vualtoo-help-box.vualtoo-keyboard-help #vualtoo-help-close{align-self:flex-end!important;flex:0 0 auto!important}
+@media(max-width:520px){#vualtoo-help-shortcuts th,#vualtoo-help-shortcuts td{padding:5px 3px!important}#vualtoo-help-shortcuts kbd{font-size:11px!important}}
+
+html body.vualtoo-focus #vualtoo-bar #vualtoo-focusbtn:focus{outline:4px solid #f00!important;outline-offset:2px!important}

@@ -1,0 +1,39 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+* { box-sizing: border-box; }
+body { margin: 0; color: #172c48; background: #f6f8fd; font: 18px/1.65 Arial, sans-serif; }
+[hidden] { display: none !important; }
+header, footer { padding: 1.25rem max(1.25rem, calc((100% - 68rem)/2)); background: #fff; border-block: 1px solid #a4b5cf; }
+header { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+a { color: #24528c; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #805713; outline-offset: 4px; }
+.skip-link { position: absolute; left: 1rem; top: -10rem; background: #fff; padding: .5rem; z-index: 9999; }
+.skip-link:focus { top: 1rem; }
+.example-page { max-width: 68rem; margin: auto; padding: 2rem 1.25rem 3rem; overflow-wrap: anywhere; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); }
+h2 { margin-top: 2rem; }
+h3 { margin-top: 0; }
+.metadata { color: #44556f; }
+section { padding: 1.25rem; border: 1px solid #a4b5cf; border-top: 4px solid #f4d59e; border-radius: 6px; background: #fff; }
+.commands { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
+button, input { font: inherit; max-width: 100%; }
+button { min-height: 44px; padding: .55rem .85rem; border: 1px solid #24528c; border-radius: 4px; color: #fff; background: #24528c; cursor: pointer; }
+button.secondary { color: #24528c; background: #fff; }
+button:disabled { opacity: .65; cursor: wait; }
+label, input { display: block; }
+input { width: 100%; margin: .4rem 0 .75rem; padding: .55rem; border: 1px solid #7487a2; border-radius: 4px; }
+.result { padding: .8rem; border-inline-start: 3px solid #f4d59e; background: #f6f8fd; }
+#dynamic-list { padding-inline-start: 1.5rem; }
+#dynamic-list li { margin-block: .6rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { font-weight: bold; text-align: start; margin-bottom: .5rem; }
+th, td { padding: .65rem; border: 1px solid #a4b5cf; text-align: start; }
+thead { background: #edf2fa; }
+@media (max-width: 650px) { .cards { grid-template-columns: 1fr; } }

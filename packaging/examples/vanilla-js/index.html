@@ -1,0 +1,78 @@
+<!--
+SPDX-License-Identifier: MPL-2.0
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vualtoo {{VERSION}} — Vanilla JavaScript example</title>
+  <link rel="stylesheet" href="../../vualtoo/vualtoo.css">
+  <link rel="stylesheet" href="../shared.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header><strong>Vualtoo {{VERSION}}</strong><nav aria-label="Examples"><a href="../../exemple.html?lang=en">Quick demo</a><a href="../jquery/index.html">jQuery example</a><a href="README.md">Instructions and code guide</a></nav></header>
+  <main id="content" class="example-page">
+    <h1>Vualtoo with vanilla JavaScript</h1>
+    <p id="implementation">Native JavaScript manages document readiness, events, dynamic content and JSON requests. Both examples call the same public Vualtoo API.</p>
+    <p class="metadata">Version {{VERSION}} · {{EDITION}} edition · English tutorial</p>
+    <section aria-labelledby="toolbar-title">
+      <h2 id="toolbar-title">1. Start with the toolbar</h2>
+      <p>The minimal integration is at the top of <a href="example.js">example.js</a>. Everything below it demonstrates optional page interactions.</p>
+      <p id="example-status" role="status">Loading Vualtoo…</p>
+      <!-- Vualtoo inserts its built-in eye launcher here. -->
+      <div class="vualtoo-open"></div>
+      <div class="commands">
+        <button id="open-vualtoo" class="requires-vualtoo" disabled>Open Vualtoo</button>
+        <button data-mode="full" class="requires-vualtoo secondary" disabled>Use Full</button>
+        <button data-mode="light" class="requires-vualtoo secondary" disabled>Use Light</button>
+      </div>
+      <p>Current mode: <strong id="mode-status">Loading</strong>. Preferences are not saved in this example.</p>
+    </section>
+    <h2>2. Try the page, then repeat with reading aids</h2>
+    <p>Use the four blocks below. Open Vualtoo, enable an aid such as text zoom or the reading ruler, then repeat. Switch between Full and Light and check the same interactions again.</p>
+    <div class="cards">
+      <section aria-labelledby="toggle-title">
+        <h3 id="toggle-title">Show and hide</h3>
+        <button id="toggle-panel" aria-expanded="true" aria-controls="toggle-content">Hide the panel</button>
+        <p id="toggle-content" class="result">This panel remains part of the host page when Vualtoo is active.</p>
+      </section>
+      <section aria-labelledby="dynamic-title">
+        <h3 id="dynamic-title">Add dynamic content</h3>
+        <button id="add-row">Add a row</button>
+        <ul id="dynamic-list"></ul>
+        <p id="row-status" role="status">No rows added.</p>
+      </section>
+      <section aria-labelledby="form-title">
+        <h3 id="form-title">Handle a form</h3>
+        <form id="demo-form">
+          <label for="demo-input">Your own text</label>
+          <input id="demo-input" name="sample" required maxlength="200" placeholder="My Vualtoo test">
+          <button type="submit">Show my text</button>
+        </form>
+        <p id="form-result" class="result" role="status">Your text will appear here without a page reload.</p>
+      </section>
+      <section aria-labelledby="data-title">
+        <h3 id="data-title">Load local JSON</h3>
+        <p>This request loads <code>../data.json</code>. Use the local HTTP server described in the README for this step.</p>
+        <button id="load-data">Load the data</button>
+        <div id="data-result" class="result" role="status">No request yet.</div>
+      </section>
+    </div>
+    <section aria-labelledby="reading-title">
+      <h2 id="reading-title">3. Observe the reading aids</h2>
+      <p>A useful integration preserves the host page's controls, content and keyboard access. Add some rows, enter your own text and observe the aids on the updated content.</p>
+      <p>Change the text size, try contrast settings, follow these paragraphs with the ruler, then restore normal settings. A successful demonstration is something you can observe and explain in the code.</p>
+      <table><caption>Ideas for your manual checks</caption><thead><tr><th scope="col">Content</th><th scope="col">What to try</th></tr></thead><tbody><tr><th scope="row">Paragraphs</th><td>Text zoom and reading ruler</td></tr><tr><th scope="row">Dynamic rows</th><td>Add and remove while the toolbar is open</td></tr><tr><th scope="row">Form</th><td>Type, submit and keep keyboard access</td></tr></tbody></table>
+    </section>
+    <noscript><p>Enable JavaScript to run this example.</p></noscript>
+  </main>
+  <footer>Read the <a href="../README.md">examples guide</a> for launch instructions and a suggested learning path.</footer>
+  <script src="../../vualtoo/{{SCRIPT_FILE}}"></script>
+  <script src="example.js"></script>
+</body>
+</html>

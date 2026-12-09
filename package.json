@@ -1,0 +1,29 @@
+{
+  "name": "vualtoo",
+  "version": "0.4.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/options.test.js tests/i18n.test.js",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "test:package": "node tests/package.mjs",
+    "test:ruler-focus": "node --test tests/ruler-focus.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.3",
+    "playwright": "1.64.1",
+    "terser": "5.51.4"
+  },
+  "license": "MPL-2.0",
+  "author": "Heirema",
+  "description": "Visual reading tools for websites: Full and Light JavaScript toolbars.",
+  "homepage": "https://vualtoo.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Heirema/Vualtoo.git"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

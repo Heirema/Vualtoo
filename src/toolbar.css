@@ -1,0 +1,64 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+/* Reference CSS is injected only for the active edition. */
+[data-vualtoo-host] { display: contents; }
+body.vualtoo-open > [data-vualtoo-host] { display: block; }
+[data-vualtoo-ui] { text-transform: none !important; }
+
+.vualtoo-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 6px;
+  border: 1px solid #536078;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}
+.vualtoo-open-button > svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+.vualtoo-open-button:focus-visible { outline: 3px solid #b54708; outline-offset: 3px; }
+
+/* Keep the reference typeface; slightly reduce the longer Vualtoo name. */
+#vualtoo-bar[data-vualtoo-mode="full"] #vualtoo-logo { font-size: 19px !important; }
+#vualtoo-bar[data-vualtoo-mode="light"] #vualtoo-logo { font-size: 22px !important; }
+
+/* Give both Full rows one surface, following the selected toolbar style. */
+#vualtoo-bar[data-vualtoo-mode="full"] { --vualtoo-full-surface: #f4f4f4; }
+#vualtoo-bar[data-vualtoo-mode="full"].vualtoo-bar-style-2 { --vualtoo-full-surface: #fff; }
+html:root body #vualtoo-bar[data-vualtoo-mode="full"],
+html:root body #vualtoo-bar[data-vualtoo-mode="full"] :is(#vualtoo-top, #vualtoo-panels) {
+  background: var(--vualtoo-full-surface) !important;
+}
+
+/* Generic Light styles must not stretch the dedicated style-cycle button. */
+#vualtoo-bar[data-vualtoo-mode="light"] #vualtoo-bar-style {
+  box-sizing: border-box !important;
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+#vualtoo-bar[data-vualtoo-mode="light"] #vualtoo-bar-style::after {
+  width: 12px !important;
+  min-width: 12px !important;
+  height: 12px !important;
+  flex: 0 0 12px !important;
+}

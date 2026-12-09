@@ -1,0 +1,46 @@
+/*
+ * SPDX-License-Identifier: MPL-2.0
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ */
+#vualtoo-bar .vualtoo-reading-wheel {
+  position: absolute !important; z-index: 2 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  box-sizing: border-box !important; width: 20px !important; min-width: 20px !important; height: 20px !important; min-height: 20px !important;
+  padding: 2px !important; margin: 0 !important; border: 1px solid #566174 !important; border-radius: 3px !important;
+  background: #fff !important; color: #26364b !important; cursor: pointer !important;
+}
+#vualtoo-bar .vualtoo-reading-wheel[hidden] { display: none !important; }
+#vualtoo-bar .vualtoo-reading-wheel svg { display: block !important; width: 16px !important; height: 16px !important; }
+#vualtoo-bar .vualtoo-reading-dimmer { position: absolute !important; inset: 0 !important; z-index: 10 !important; background: rgba(20, 25, 35, .48) !important; }
+#vualtoo-bar #vualtoo-reading-settings {
+  position: absolute !important; top: 4px !important; left: 50% !important; transform: translateX(-50%) !important; z-index: 11 !important;
+  display: grid !important; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr) 28px !important; gap: 12px !important; align-items: center !important;
+  box-sizing: border-box !important; width: min(780px, calc(100% - 12px)) !important; height: calc(100% - 8px) !important;
+  padding: 4px 8px !important; margin: 0 !important; border: 1px solid #34445b !important; border-radius: 4px !important;
+  background: #fff !important; color: #101820 !important; box-shadow: 0 1px 5px rgba(0,0,0,.3) !important;
+  font: 12px/1.15 Arial, sans-serif !important; text-align: start !important;
+}
+#vualtoo-reading-settings .vualtoo-reading-title { font: bold 14px/1.15 Arial, sans-serif !important; color: #101820 !important; }
+#vualtoo-reading-settings .vualtoo-reading-control { display: grid !important; grid-template-columns: auto 1fr !important; gap: 3px 8px !important; min-width: 0 !important; align-items: center !important; }
+#vualtoo-reading-settings label { color: #101820 !important; font: bold 12px/1.15 Arial, sans-serif !important; margin: 0 !important; }
+#vualtoo-reading-settings output { color: #34445b !important; font: 12px/1.15 Arial, sans-serif !important; text-align: end !important; margin: 0 !important; }
+#vualtoo-reading-settings input[type="range"] {
+  grid-column: 1 / -1 !important; display: block !important; box-sizing: border-box !important; width: 100% !important; min-width: 0 !important;
+  height: 20px !important; margin: 0 !important; padding: 0 !important; accent-color: #005fcc !important; cursor: pointer !important;
+}
+#vualtoo-reading-settings .vualtoo-reading-stops { grid-column: 1 / -1 !important; display: flex !important; justify-content: space-between !important; height: 3px !important; margin: -2px 7px 0 !important; }
+#vualtoo-reading-settings .vualtoo-reading-stops span { display: block !important; width: 3px !important; height: 3px !important; border-radius: 50% !important; background: #566174 !important; }
+#vualtoo-bar #vualtoo-reading-settings-close {
+  display: block !important; box-sizing: border-box !important; width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important;
+  padding: 0 !important; margin: 0 !important; border: 1px solid #566174 !important; border-radius: 3px !important;
+  background: #f4f5f7 !important; color: #101820 !important; font: 24px/1 Arial, sans-serif !important; cursor: pointer !important;
+}
+#vualtoo-bar .vualtoo-reading-wheel:focus-visible, #vualtoo-reading-settings input:focus-visible, #vualtoo-bar #vualtoo-reading-settings-close:focus-visible { outline: 2px solid #005fcc !important; outline-offset: 1px !important; }
+@media (max-width: 600px) {
+  #vualtoo-bar #vualtoo-reading-settings { grid-template-columns: minmax(0,1fr) minmax(0,1fr) 28px !important; gap: 6px !important; }
+  #vualtoo-reading-settings .vualtoo-reading-title { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip-path: inset(50%) !important; }
+  #vualtoo-reading-settings .vualtoo-reading-control { gap: 3px !important; }
+  #vualtoo-reading-settings label, #vualtoo-reading-settings output { font-size: 11px !important; }
+}

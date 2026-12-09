@@ -1,0 +1,165 @@
+<!--
+SPDX-License-Identifier: MPL-2.0
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+-->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vualtoo 0.4.5</title>
+  <link rel="stylesheet" href="./dist/development/toolbar.css">
+  <style>
+    body { margin: 0; color: #20252b; background: #fff; font-family: Arial, sans-serif; line-height: 1.6; }
+    .example-page { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: anywhere; }
+    .example-page h1, .example-page h2 { line-height: 1.25; }
+    .example-page h2 { margin-top: 2rem; }
+    .example-page a { color: #174e87; text-underline-offset: .15em; }
+    .example-page :focus-visible { outline: 3px solid #8e440b; outline-offset: 3px; }
+    .example-metadata { color: #4a5159; }
+    .example-language { margin-block: 1rem; }
+    .example-language select { font: inherit; max-width: 100%; margin-inline-start: .5rem; padding: .3rem; }
+    .example-mode-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+    .example-launcher { display: inline-block; margin: .5rem 0; }
+    .example-status { padding: .75rem; border: 1px solid #adb5bd; background: #f5f6f7; }
+    .example-table-wrap { overflow-x: auto; }
+    .example-table { width: 100%; border-collapse: collapse; }
+    .example-table caption { text-align: start; font-weight: bold; margin-bottom: .5rem; }
+    .example-table th, .example-table td { border: 1px solid #7d858d; padding: .6rem; text-align: start; }
+    .example-table thead { background: #eceff2; }
+    .example-figure { margin: 1.5rem 0; }
+    .example-figure svg { display: block; width: 100%; max-width: 36rem; height: auto; }
+    .example-figure figcaption { margin-top: .5rem; }
+    .example-page code, .example-page bdi { direction: ltr; unicode-bidi: isolate; }
+    .example-page code { font-size: .95em; }
+  </style>
+</head>
+<body>
+  <main class="example-page">
+    <h1 data-i18n="pageTitle">Vualtoo</h1>
+    <p class="example-metadata"><span data-i18n="versionLabel">Version</span> <bdi>0.4.5</bdi> · <span data-i18n="editionLabel">edition</span> <span id="example-edition">development</span></p>
+    <div class="example-language">
+      <label for="example-language" data-i18n="languageLabel">Language</label>
+      <select id="example-language"></select>
+    </div>
+    <p data-i18n="intro"></p>
+    <nav class="example-mode-links" id="example-modes">
+      <a id="example-full" href="?mode=full" data-i18n="tryFull">Full</a>
+      <a id="example-light" href="?mode=light" data-i18n="tryLight">Light</a>
+    </nav>
+    <p data-i18n="modeReload"></p>
+    <p id="integration-status" class="example-status" role="status" data-i18n="loading"></p>
+
+    <h2 data-i18n="openTitle"></h2>
+    <p data-i18n="openInstructions"></p>
+    <!-- Vualtoo inserts its embedded eye button into this empty container. -->
+    <div class="vualtoo-open example-launcher"></div>
+    <noscript><p lang="fr">Activez JavaScript pour utiliser Vualtoo.</p><p lang="en">Enable JavaScript to use Vualtoo.</p><p lang="de">Aktivieren Sie JavaScript, um Vualtoo zu verwenden.</p><p lang="es">Active JavaScript para usar Vualtoo.</p><p lang="ar" dir="rtl">فعّل JavaScript لاستخدام Vualtoo.</p></noscript>
+
+    <h2 data-i18n="textTitle"></h2>
+    <p data-i18n="paragraph1"></p>
+    <p data-i18n="paragraph2"></p>
+    <p data-i18n="paragraph3"></p>
+
+    <h2 data-i18n="tableTitle"></h2>
+    <div class="example-table-wrap">
+      <table class="example-table">
+        <caption data-i18n="caption"></caption>
+        <thead><tr><th scope="col" data-i18n="day"></th><th scope="col" data-i18n="activity"></th><th scope="col" data-i18n="duration"></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="wednesday"></th><td data-i18n="seed"></td><td data-i18n="minutes45"></td></tr>
+          <tr><th scope="row" data-i18n="friday"></th><td data-i18n="watering"></td><td data-i18n="minutes30"></td></tr>
+          <tr><th scope="row" data-i18n="saturday"></th><td data-i18n="paths"></td><td data-i18n="hour1"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 data-i18n="imageTitle"></h2>
+    <figure class="example-figure">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="sample-image-title sample-image-description">
+        <title id="sample-image-title" data-i18n="svgTitle">Trois jeunes plantes au jardin</title>
+        <desc id="sample-image-description" data-i18n="svgDescription">Sous un soleil jaune, trois tiges vertes avec des feuilles poussent dans une terre brune.</desc>
+        <rect width="640" height="240" fill="#dceff5"/>
+        <circle cx="555" cy="50" r="29" fill="#f2bd46"/>
+        <rect y="181" width="640" height="59" fill="#856449"/>
+        <path d="M165 191V98M320 191V70M475 191v-79" stroke="#345d37" stroke-width="9" fill="none"/>
+        <path d="M165 143c-46 0-57-32-57-32 40-6 57 13 57 32Zm0-29c2-29 37-41 37-41 3 30-10 42-37 41ZM320 115c-48 0-59-33-59-33 42-6 59 13 59 33Zm0 28c0-36 47-49 47-49 1 36-19 48-47 49ZM475 155c-45 0-57-33-57-33 41-6 57 13 57 33Zm0-30c3-29 38-41 38-41 2 29-11 42-38 41Z" fill="#4d8052"/>
+      </svg>
+      <figcaption data-i18n="imageCaption"></figcaption>
+    </figure>
+
+    <h2 data-i18n="siteTitle"></h2>
+    <p data-i18n="siteInstructions"></p>
+    <p><a id="example-installation" href="INSTALLATION.md" data-i18n="guideLink"></a> · <a id="example-documentation" href="README.md" data-i18n="readDocs"></a></p>
+  </main>
+
+  <script>
+    (function () {
+      const translations = {"fr":{"localeName":"Français","direction":"ltr","editionDevelopment":"développement","editionProduction":"production","pageTitle":"Exemple d’installation de Vualtoo","versionLabel":"Version","editionLabel":"édition","languageLabel":"Langue","intro":"Cette page permet d’essayer le kit sur des textes, un tableau et une illustration. Elle utilise uniquement les deux fichiers locaux du dossier vualtoo/.","modeNav":"Choisir le mode de la barre","tryFull":"Essayer Full","tryLight":"Essayer Light","modeReload":"Changer de mode ou de langue recharge cette page. La mémorisation locale est activée dans cet exemple.","loading":"Chargement de Vualtoo…","openTitle":"Ouvrir les aides à la lecture","openInstructions":"Activez l’œil avec la souris, ou rejoignez-le avec Tab puis appuyez sur Entrée ou Espace. Ce conteneur vide occupe ici une place dans le contenu ; vous choisissez sa position sur votre propre site.","enableJS":"Activez JavaScript dans votre navigateur pour utiliser Vualtoo.","textTitle":"Un texte pour essayer la lecture","paragraph1":"Dans un jardin partagé, chaque parcelle suit le rythme des saisons. Les habitants préparent la terre, choisissent les graines et prennent soin des jeunes pousses. Un carnet commun permet de noter les semis, les récoltes et les idées pour l’année suivante.","paragraph2":"Le samedi matin, le groupe se retrouve autour d’une grande table. Chacun peut proposer une tâche, demander un conseil ou simplement observer. Les allées restent dégagées pour faciliter la circulation, et les indications sont écrites avec des mots simples.","paragraph3":"Essayez de modifier la taille du texte, l’interligne ou le contraste. Activez ensuite la règle de lecture et ses réglages. Le mode Full propose également le masque. Normale réinitialise les aides tout en conservant les réglages personnels de lecture.","tableTitle":"Un tableau à parcourir","caption":"Programme fictif du jardin partagé","day":"Jour","activity":"Activité","duration":"Durée prévue","wednesday":"Mercredi","seed":"Préparer les semis","minutes45":"45 minutes","friday":"Vendredi","watering":"Arroser les plantations","minutes30":"30 minutes","saturday":"Samedi","paths":"Entretenir les allées ensemble","hour1":"1 heure","imageTitle":"Une illustration locale","svgTitle":"Trois jeunes plantes au jardin","svgDescription":"Sous un soleil jaune, trois tiges vertes avec des feuilles poussent dans une terre brune.","imageCaption":"Illustration SVG intégrée à la page : aucun fichier image ni service externe n’est chargé.","siteTitle":"Passer à votre site","siteInstructions":"Consultez le guide d’installation avant de copier le dossier vualtoo/ sur votre hébergement. Il décrit les diagnostics, les préférences JSON et les vérifications sur vos propres pages.","guideLink":"Guide d’installation","readDocs":"Documentation du kit","loadError":"Vualtoo ne peut pas être chargé. Vérifiez que le dossier vualtoo est resté au même niveau que cette page et consultez la console du navigateur.","ready":"Vualtoo est prêt en mode {mode}. Activez l’œil pour ouvrir la barre.","storageOn":"La mémorisation locale est active.","storageOff":"La mémorisation locale est indisponible dans ce contexte ; la barre reste utilisable.","initError":"L’initialisation de Vualtoo a échoué. Consultez la console du navigateur et le guide d’installation.","consoleInitError":"Initialisation de Vualtoo impossible :"},"en":{"localeName":"English","direction":"ltr","editionDevelopment":"development","editionProduction":"production","pageTitle":"Vualtoo installation example","versionLabel":"Version","editionLabel":"edition","languageLabel":"Language","intro":"This page lets you try the kit with text, a table and an illustration. It only uses the two local files in the vualtoo/ folder.","modeNav":"Choose the toolbar mode","tryFull":"Try Full","tryLight":"Try Light","modeReload":"Changing mode or language reloads this page. Local preference storage is enabled in this example.","loading":"Loading Vualtoo…","openTitle":"Open reading aids","openInstructions":"Activate the eye with the mouse, or reach it with Tab and press Enter or Space. This empty container occupies a place in the content here; you choose its position on your own website.","enableJS":"Enable JavaScript in your browser to use Vualtoo.","textTitle":"Some text to try reading","paragraph1":"In a community garden, each plot follows the rhythm of the seasons. Residents prepare the soil, choose seeds and care for young shoots. A shared notebook records sowing, harvests and ideas for the following year.","paragraph2":"On Saturday mornings, the group gathers around a large table. Anyone can suggest a task, ask for advice or simply watch. The paths stay clear to make it easier to move around, and instructions use simple words.","paragraph3":"Try changing the text size, line spacing or contrast. Then enable the reading ruler and its settings. Full mode also offers the mask. Use Reset to return the aids to their initial state while keeping personal reading settings.","tableTitle":"A table to explore","caption":"Fictional community garden schedule","day":"Day","activity":"Activity","duration":"Expected duration","wednesday":"Wednesday","seed":"Prepare for sowing","minutes45":"45 minutes","friday":"Friday","watering":"Water the plants","minutes30":"30 minutes","saturday":"Saturday","paths":"Maintain the paths together","hour1":"1 hour","imageTitle":"A local illustration","svgTitle":"Three young plants in the garden","svgDescription":"Under a yellow sun, three green stems with leaves grow in brown soil.","imageCaption":"SVG illustration embedded in the page: no image file or external service is loaded.","siteTitle":"Move on to your website","siteInstructions":"Read the installation guide before copying the vualtoo/ folder to your hosting environment. It describes diagnostics, JSON preferences and checks on your own pages.","guideLink":"Installation guide","readDocs":"Kit documentation","loadError":"Vualtoo cannot be loaded. Check that the vualtoo folder is still at the same level as this page and consult the browser console.","ready":"Vualtoo is ready in {mode} mode. Activate the eye to open the toolbar.","storageOn":"Local preference storage is active.","storageOff":"Local preference storage is unavailable in this context; the toolbar remains usable.","initError":"Vualtoo initialization failed. Consult the browser console and the installation guide.","consoleInitError":"Unable to initialize Vualtoo:"},"de":{"localeName":"Deutsch","direction":"ltr","editionDevelopment":"Entwicklung","editionProduction":"Produktion","pageTitle":"Beispiel für die Installation von Vualtoo","versionLabel":"Version","editionLabel":"Ausgabe","languageLabel":"Sprache","intro":"Auf dieser Seite können Sie das Paket mit Texten, einer Tabelle und einer Illustration ausprobieren. Sie verwendet nur die beiden lokalen Dateien im Ordner vualtoo/.","modeNav":"Modus der Werkzeugleiste wählen","tryFull":"Full ausprobieren","tryLight":"Light ausprobieren","modeReload":"Ein Wechsel des Modus oder der Sprache lädt diese Seite neu. Die lokale Speicherung ist in diesem Beispiel aktiviert.","loading":"Vualtoo wird geladen…","openTitle":"Lesehilfen öffnen","openInstructions":"Aktivieren Sie das Auge mit der Maus oder erreichen Sie es mit Tab und drücken Sie dann Eingabe oder Leertaste. Dieser leere Container nimmt hier einen Platz im Inhalt ein; auf Ihrer eigenen Website bestimmen Sie seine Position.","enableJS":"Aktivieren Sie JavaScript in Ihrem Browser, um Vualtoo zu verwenden.","textTitle":"Ein Text zum Ausprobieren der Lesehilfen","paragraph1":"In einem Gemeinschaftsgarten folgt jede Parzelle dem Rhythmus der Jahreszeiten. Die Anwohner bereiten den Boden vor, wählen Samen aus und pflegen die jungen Pflanzen. In einem gemeinsamen Notizbuch werden Aussaaten, Ernten und Ideen für das nächste Jahr festgehalten.","paragraph2":"Am Samstagmorgen trifft sich die Gruppe an einem großen Tisch. Alle können eine Aufgabe vorschlagen, um Rat fragen oder einfach zuschauen. Die Wege bleiben frei, damit sich alle gut bewegen können, und die Hinweise sind in einfachen Worten geschrieben.","paragraph3":"Probieren Sie aus, die Textgröße, den Zeilenabstand oder den Kontrast zu ändern. Aktivieren Sie anschließend das Leselineal und seine Einstellungen. Der Modus Full bietet auch eine Lesemaske. Zurücksetzen setzt die Hilfen zurück und behält die persönlichen Leseeinstellungen bei.","tableTitle":"Eine Tabelle zum Erkunden","caption":"Fiktiver Plan für den Gemeinschaftsgarten","day":"Tag","activity":"Aktivität","duration":"Geplante Dauer","wednesday":"Mittwoch","seed":"Aussaat vorbereiten","minutes45":"45 Minuten","friday":"Freitag","watering":"Pflanzen gießen","minutes30":"30 Minuten","saturday":"Samstag","paths":"Wege gemeinsam pflegen","hour1":"1 Stunde","imageTitle":"Eine lokale Illustration","svgTitle":"Drei junge Pflanzen im Garten","svgDescription":"Unter einer gelben Sonne wachsen drei grüne Stängel mit Blättern aus brauner Erde.","imageCaption":"In die Seite eingebettete SVG-Illustration: Es wird weder eine Bilddatei geladen noch ein externer Dienst aufgerufen.","siteTitle":"Auf Ihrer Website einsetzen","siteInstructions":"Lesen Sie die Installationsanleitung, bevor Sie den Ordner vualtoo/ auf Ihren Webspace kopieren. Sie beschreibt die Diagnosewerkzeuge, die JSON-Einstellungen und die Prüfungen auf Ihren eigenen Seiten.","guideLink":"Installationsanleitung","readDocs":"Paketdokumentation","loadError":"Vualtoo kann nicht geladen werden. Prüfen Sie, ob der Ordner vualtoo auf derselben Ebene wie diese Seite geblieben ist, und sehen Sie in der Browserkonsole nach.","ready":"Vualtoo ist im Modus {mode} bereit. Aktivieren Sie das Auge, um die Werkzeugleiste zu öffnen.","storageOn":"Die lokale Speicherung ist aktiv.","storageOff":"Die lokale Speicherung ist in diesem Kontext nicht verfügbar; die Werkzeugleiste bleibt nutzbar.","initError":"Die Initialisierung von Vualtoo ist fehlgeschlagen. Sehen Sie in der Browserkonsole und in der Installationsanleitung nach.","consoleInitError":"Vualtoo konnte nicht initialisiert werden:"},"es":{"localeName":"Español","direction":"ltr","editionDevelopment":"desarrollo","editionProduction":"producción","pageTitle":"Ejemplo de instalación de Vualtoo","versionLabel":"Versión","editionLabel":"edición","languageLabel":"Idioma","intro":"Esta página permite probar el kit con textos, una tabla y una ilustración. Utiliza únicamente los dos archivos locales de la carpeta vualtoo/.","modeNav":"Elegir el modo de la barra","tryFull":"Probar Full","tryLight":"Probar Light","modeReload":"Cambiar de modo o de idioma recarga esta página. El almacenamiento local está activado en este ejemplo.","loading":"Cargando Vualtoo…","openTitle":"Abrir las ayudas a la lectura","openInstructions":"Active el ojo con el ratón o acceda a él con Tab y pulse Intro o Espacio. Este contenedor vacío ocupa aquí un lugar dentro del contenido; usted elige su posición en su propio sitio.","enableJS":"Active JavaScript en su navegador para utilizar Vualtoo.","textTitle":"Un texto para probar la lectura","paragraph1":"En un huerto comunitario, cada parcela sigue el ritmo de las estaciones. Los vecinos preparan la tierra, eligen las semillas y cuidan los brotes. Un cuaderno compartido permite anotar las siembras, las cosechas y las ideas para el año siguiente.","paragraph2":"Los sábados por la mañana, el grupo se reúne alrededor de una gran mesa. Cada persona puede proponer una tarea, pedir un consejo o simplemente observar. Los caminos se mantienen despejados para facilitar el paso y las indicaciones se escriben con palabras sencillas.","paragraph3":"Pruebe a modificar el tamaño del texto, el interlineado o el contraste. Active después la regla de lectura y sus ajustes. El modo Full también ofrece la máscara. Restablecer reinicia las ayudas y conserva los ajustes personales de lectura.","tableTitle":"Una tabla para recorrer","caption":"Programa ficticio del huerto comunitario","day":"Día","activity":"Actividad","duration":"Duración prevista","wednesday":"Miércoles","seed":"Preparar la siembra","minutes45":"45 minutos","friday":"Viernes","watering":"Regar las plantas","minutes30":"30 minutos","saturday":"Sábado","paths":"Mantener los caminos entre todos","hour1":"1 hora","imageTitle":"Una ilustración local","svgTitle":"Tres plantas jóvenes en el huerto","svgDescription":"Bajo un sol amarillo, tres tallos verdes con hojas crecen en una tierra marrón.","imageCaption":"Ilustración SVG integrada en la página: no se carga ningún archivo de imagen ni servicio externo.","siteTitle":"Pasar a su sitio","siteInstructions":"Consulte la guía de instalación antes de copiar la carpeta vualtoo/ a su alojamiento. Describe los diagnósticos, las preferencias JSON y las comprobaciones en sus propias páginas.","guideLink":"Guía de instalación","readDocs":"Documentación del kit","loadError":"No se puede cargar Vualtoo. Compruebe que la carpeta vualtoo sigue al mismo nivel que esta página y consulte la consola del navegador.","ready":"Vualtoo está listo en modo {mode}. Active el ojo para abrir la barra.","storageOn":"El almacenamiento local está activo.","storageOff":"El almacenamiento local no está disponible en este contexto; la barra sigue siendo utilizable.","initError":"La inicialización de Vualtoo ha fallado. Consulte la consola del navegador y la guía de instalación.","consoleInitError":"No se puede inicializar Vualtoo:"},"ar":{"localeName":"العربية","direction":"rtl","editionDevelopment":"التطوير","editionProduction":"الإنتاج","pageTitle":"مثال على تثبيت ⁦Vualtoo⁩","versionLabel":"الإصدار","editionLabel":"النسخة","languageLabel":"اللغة","intro":"تتيح هذه الصفحة تجربة الحزمة على نصوص وجدول ورسم توضيحي. وهي تستخدم فقط الملفين المحليين في مجلد ⁦vualtoo/⁩.","modeNav":"اختيار وضع الشريط","tryFull":"تجربة ⁦Full⁩","tryLight":"تجربة ⁦Light⁩","modeReload":"يؤدي تغيير الوضع أو اللغة إلى إعادة تحميل هذه الصفحة. والحفظ المحلي مفعل في هذا المثال.","loading":"جار تحميل ⁦Vualtoo⁩…","openTitle":"فتح وسائل المساعدة على القراءة","openInstructions":"فعل العين بالفأرة، أو انتقل إليها باستخدام ⁦Tab⁩ ثم اضغط ⁦Enter⁩ أو ⁦Space⁩. تشغل هذه الحاوية الفارغة هنا موضعا ضمن المحتوى؛ وأنت تختار موضعها على موقعك.","enableJS":"فعل ⁦JavaScript⁩ في متصفحك لاستخدام ⁦Vualtoo⁩.","textTitle":"نص لتجربة القراءة","paragraph1":"في حديقة مشتركة، تتبع كل قطعة أرض إيقاع الفصول. يهيئ السكان التربة، ويختارون البذور، ويعتنون بالشتلات الصغيرة. ويتيح دفتر مشترك تدوين مواعيد البذر والمحاصيل والأفكار للسنة التالية.","paragraph2":"صباح السبت، تجتمع المجموعة حول طاولة كبيرة. ويمكن لكل شخص اقتراح مهمة، أو طلب نصيحة، أو الاكتفاء بالمشاهدة. وتبقى الممرات خالية لتسهيل الحركة، وتكتب الإرشادات بكلمات بسيطة.","paragraph3":"جرب تغيير حجم النص أو تباعد الأسطر أو التباين. ثم فعل مسطرة القراءة وإعداداتها. ويوفر وضع ⁦Full⁩ القناع أيضا. ويعيد أمر «إعادة الضبط» ضبط وسائل المساعدة مع الاحتفاظ بإعدادات القراءة الشخصية.","tableTitle":"جدول للتنقل بين خلاياه","caption":"برنامج افتراضي للحديقة المشتركة","day":"اليوم","activity":"النشاط","duration":"المدة المتوقعة","wednesday":"الأربعاء","seed":"تجهيز الشتلات","minutes45":"45 دقيقة","friday":"الجمعة","watering":"ري المزروعات","minutes30":"30 دقيقة","saturday":"السبت","paths":"العناية بالممرات معا","hour1":"ساعة واحدة","imageTitle":"رسم توضيحي محلي","svgTitle":"ثلاث نباتات صغيرة في الحديقة","svgDescription":"تحت شمس صفراء، تنمو ثلاث سيقان خضراء ذات أوراق في تربة بنية.","imageCaption":"رسم توضيحي بصيغة ⁦SVG⁩ مضمن في الصفحة: لا يجري تحميل أي ملف صورة أو خدمة خارجية.","siteTitle":"الانتقال إلى موقعك","siteInstructions":"راجع دليل التثبيت قبل نسخ مجلد ⁦vualtoo/⁩ إلى استضافتك. فهو يشرح أدوات التشخيص وتفضيلات ⁦JSON⁩ وعمليات التحقق على صفحاتك.","guideLink":"دليل التثبيت","readDocs":"توثيق الحزمة","loadError":"تعذر تحميل ⁦Vualtoo⁩. تحقق من بقاء مجلد vualtoo في المستوى نفسه مع هذه الصفحة، وراجع وحدة تحكم المتصفح.","ready":"⁦Vualtoo⁩ جاهز في وضع ⁦{mode}⁩. فعل العين لفتح الشريط.","storageOn":"الحفظ المحلي مفعل.","storageOff":"الحفظ المحلي غير متاح في هذا السياق؛ ويظل الشريط قابلا للاستخدام.","initError":"فشلت تهيئة ⁦Vualtoo⁩. راجع وحدة تحكم المتصفح ودليل التثبيت.","consoleInitError":"تعذرت تهيئة ⁦Vualtoo⁩:"}};
+      const normalize = function (value) {
+        const language = String(value || '').toLowerCase().split(/[-_]/)[0];
+        return Object.prototype.hasOwnProperty.call(translations, language) ? language : 'en';
+      };
+      const params = new URLSearchParams(location.search);
+      const language = normalize(params.has('lang') ? params.get('lang') : navigator.language);
+      const text = translations[language];
+      const mode = params.get('mode') === 'light' ? 'light' : 'full';
+      document.documentElement.lang = language;
+      document.documentElement.dir = text.direction;
+      document.title = text.pageTitle + ' — Vualtoo 0.4.5';
+      document.querySelectorAll('[data-i18n]').forEach(function (element) {
+        element.textContent = text[element.dataset.i18n];
+      });
+      document.getElementById('example-edition').textContent = text['development' === 'production' ? 'editionProduction' : 'editionDevelopment'];
+      document.getElementById('example-modes').setAttribute('aria-label', text.modeNav);
+      const selector = document.getElementById('example-language');
+      Object.keys(translations).forEach(function (code) {
+        const option = document.createElement('option');
+        option.value = code;
+        option.lang = code;
+        option.dir = translations[code].direction;
+        option.textContent = translations[code].localeName;
+        selector.appendChild(option);
+      });
+      selector.value = language;
+      document.getElementById('example-full').href = '?mode=full&lang=' + language;
+      document.getElementById('example-light').href = '?mode=light&lang=' + language;
+      document.getElementById('example-installation').href = 'documentation/' + language + '/INSTALLATION.md';
+      document.getElementById('example-documentation').href = 'documentation/' + language + '/README.md';
+      document.addEventListener('change', function (event) {
+        if (event.target.id !== 'example-language') return;
+        const address = new URL(location.href);
+        address.searchParams.set('lang', event.target.value);
+        address.searchParams.set('mode', mode);
+        location.assign(address.href);
+      });
+      window.vualtooExample = { language: language, mode: mode, text: text };
+    })();
+  </script>
+  <!-- Classic local script, after the content and launcher. -->
+  <script src="./dist/development/vualtoo.js"></script>
+  <script>
+    (function () {
+      const example = window.vualtooExample;
+      const text = example.text;
+      const status = document.getElementById('integration-status');
+      if (!window.Vualtoo) { status.textContent = text.loadError; return; }
+      window.vualtooReady = Vualtoo.createVualtoo({
+        mode: example.mode,
+        language: example.language,
+        persistence: true
+      });
+      window.vualtooReady.then(function (api) {
+        window.vualtoo = api;
+        const storage = api.state.persistenceActive ? text.storageOn : text.storageOff;
+        status.textContent = text.ready.replace('{mode}', example.mode === 'light' ? 'Light' : 'Full') + ' ' + storage;
+      }).catch(function (error) {
+        status.textContent = text.initError;
+        console.error(text.consoleInitError, error);
+      });
+    })();
+  </script>
+</body>
+</html>
