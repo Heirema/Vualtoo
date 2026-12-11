@@ -21,11 +21,11 @@ const documents = ['README.md', 'INSTALLATION.md', 'API.md', 'SHORTCUTS.md'];
 const exampleFiles = ["README.md","serve.cjs","shared.css","data.json","vanilla-js/index.html","vanilla-js/example.js","vanilla-js/README.md","jquery/index.html","jquery/example.js","jquery/README.md","vendor/jquery-3.7.1.min.js","vendor/jquery-LICENSE.txt"];
 const sourceFiles = [
   'LICENSE', 'LICENSES/CC0-1.0.txt', 'THIRD_PARTY_NOTICES.md', 'package.json', 'package-lock.json', 'scripts/build.mjs',
-  'src/aria-diagnostic.js', 'src/coexistence.js', 'src/i18n.js', 'src/keyboard.css', 'src/keyboard.js',
+  'src/aria-diagnostic.js', 'src/auto-mode.js', 'src/coexistence.js', 'src/i18n.js', 'src/keyboard.css', 'src/keyboard.js',
   'src/launcher.js', 'src/magnifier-pointer.css', 'src/magnifier-pointer.js', 'src/mobile.css', 'src/mobile.js',
   'src/options.js', 'src/reading-settings.css', 'src/reading-settings.js', 'src/reference/full.js', 'src/reference/light.js',
   'src/runtime-scope.js', 'src/self-test.js', 'src/toolbar.css', 'src/vualtoo.js', 'src/assets/eye.svg', 'src/assets/eye.svg.license',
-  'tests/options.test.js', 'tests/i18n.test.js'
+  'tests/options.test.js', 'tests/i18n.test.js', 'tests/auto-mode.test.js'
 ];
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const read = name => readFile(path.join(root, name));
@@ -128,7 +128,7 @@ export async function buildPackages({ outputDir = releases } = {}) {
   const sourcePayload = Object.fromEntries(await Promise.all(sourceFiles.map(async name => [name, await read(name)])));
   sourcePayload['README.md'] = renderTemplate(await read('packaging/source-README.md'), { VERSION: version }, 'source/README.md');
   const sourceMetadata = JSON.parse(sourcePayload['package.json'].toString('utf8'));
-  sourceMetadata.scripts = { build: 'node scripts/build.mjs', test: 'node --test tests/options.test.js tests/i18n.test.js' };
+  sourceMetadata.scripts = { build: 'node scripts/build.mjs', test: 'node --test tests/options.test.js tests/i18n.test.js tests/auto-mode.test.js' };
   sourcePayload['package.json'] = json(sourceMetadata);
   const sourceEntries = Object.keys(sourcePayload).sort().map(name => ({ path: name, bytes: sourcePayload[name].byteLength, sha256: sha256(sourcePayload[name]) }));
   sourcePayload['source-manifest.json'] = json({ schemaVersion: 1, name: metadata.name, version, license: metadata.license,

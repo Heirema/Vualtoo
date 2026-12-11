@@ -33,7 +33,7 @@ function liveTableGlobals(source) {
   }
   return source;
 }
-const paths = ['src/reference/full.js', 'src/reference/light.js', 'src/reading-settings.js', 'src/keyboard.js', 'src/mobile.js', 'src/magnifier-pointer.js', 'src/options.js', 'src/i18n.js', 'src/launcher.js', 'src/aria-diagnostic.js', 'src/self-test.js', 'src/runtime-scope.js', 'src/coexistence.js', 'src/vualtoo.js'];
+const paths = ['src/reference/full.js', 'src/reference/light.js', 'src/reading-settings.js', 'src/keyboard.js', 'src/mobile.js', 'src/magnifier-pointer.js', 'src/options.js', 'src/i18n.js', 'src/launcher.js', 'src/aria-diagnostic.js', 'src/self-test.js', 'src/runtime-scope.js', 'src/coexistence.js', 'src/auto-mode.js', 'src/vualtoo.js'];
 const sources = await Promise.all(paths.map(read));
 const svg = await read('src/assets/eye.svg');
 const cssPaths = ['src/toolbar.css', 'src/reading-settings.css', 'src/keyboard.css', 'src/mobile.css', 'src/magnifier-pointer.css'];

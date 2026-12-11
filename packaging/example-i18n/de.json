@@ -47,5 +47,6 @@
   "storageOn": "Die lokale Speicherung ist aktiv.",
   "storageOff": "Die lokale Speicherung ist in diesem Kontext nicht verfügbar; die Werkzeugleiste bleibt nutzbar.",
   "initError": "Die Initialisierung von Vualtoo ist fehlgeschlagen. Sehen Sie in der Browserkonsole und in der Installationsanleitung nach.",
-  "consoleInitError": "Vualtoo konnte nicht initialisiert werden:"
+  "consoleInitError": "Vualtoo konnte nicht initialisiert werden:",
+  "tryAuto": "Automatisch auswerten"
 }

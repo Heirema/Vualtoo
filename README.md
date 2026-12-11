@@ -6,11 +6,11 @@ Visual reading tools for websites, maintained by **Heirema**. Vualtoo provides *
 
 **[Presentation and live demonstration](https://vualtoo.com/en/)** · **[Try the tools](https://vualtoo.com/en/essayer)** · **[Installation guide](https://vualtoo.com/en/installer)**
 
-## Download and try version 0.4.5
+## Download and try version 0.4.6
 
-- **[Production ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.5/vualtoo-0.4.5-production.zip)** — minified JavaScript, ready to install on a website.
-- **[Development ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.5/vualtoo-0.4.5-development.zip)** — readable JavaScript, with the same features.
-- [Corresponding source ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.5/vualtoo-0.4.5-source.zip) · [All release files and checksums](https://github.com/Heirema/Vualtoo/releases/tag/v0.4.5).
+- **[Production ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.6/vualtoo-0.4.6-production.zip)** — minified JavaScript, ready to install on a website.
+- **[Development ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.6/vualtoo-0.4.6-development.zip)** — readable JavaScript, with the same features.
+- [Corresponding source ZIP](https://github.com/Heirema/Vualtoo/releases/download/v0.4.6/vualtoo-0.4.6-source.zip) · [All release files and checksums](https://github.com/Heirema/Vualtoo/releases/tag/v0.4.6).
 
 Extract an entire installation ZIP and open `exemple.html`. No Node.js, framework, account or external service is required. Each kit includes both toolbar modes, documentation in five languages, examples, licenses and corresponding sources. The official version is free of charge.
 
@@ -25,7 +25,7 @@ After extracting the **development kit**, include its two runtime files and init
 <div class="vualtoo-open"></div>
 <script src="vualtoo/vualtoo.js"></script>
 <script>
-  Vualtoo.createVualtoo({ mode: 'full', language: 'en', persistence: false });
+  Vualtoo.createVualtoo({ mode: 'auto', language: 'en', persistence: false });
 </script>
 ```
 
@@ -44,3 +44,7 @@ This repository is the official source for contributions, issues and releases. K
 The extension code is licensed under the unmodified [Mozilla Public License 2.0](LICENSE), with its standard secondary-license compatibility. The Health Icons eye is separately CC0-1.0; the optional jQuery example is MIT. See [third-party notices](THIRD_PARTY_NOTICES.md). The code license does not automatically cover website editorial content, the Vualtoo name or its identity.
 
 Contact: [contact@vualtoo.com](mailto:contact@vualtoo.com) · [Heirema’s ORCID](https://orcid.org/0009-0003-1154-7634)
+
+## Auto selection: Full or Light
+
+The developer **Auto** choice is available: `mode: "auto"` restores the Vualtoo assessment to determine Full or Light for the page. See detection, caching and instance methods in [API.md](documentation/en/API.md).

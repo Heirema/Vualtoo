@@ -47,5 +47,6 @@
   "storageOn": "Local preference storage is active.",
   "storageOff": "Local preference storage is unavailable in this context; the toolbar remains usable.",
   "initError": "Vualtoo initialization failed. Consult the browser console and the installation guide.",
-  "consoleInitError": "Unable to initialize Vualtoo:"
+  "consoleInitError": "Unable to initialize Vualtoo:",
+  "tryAuto": "Assess automatically"
 }

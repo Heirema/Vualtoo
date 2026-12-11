@@ -1,4 +1,4 @@
-# Vualtoo shortcuts 0.4.5
+# Vualtoo shortcuts 0.4.6
 
 Commands use **Ctrl + Alt + Shift + key**. They activate the controls of the Watoo engine in use, with the same states and limits as the buttons. The toolbar must be open. An unavailable or disabled function cannot be activated by its shortcut. The general On/Off, Reset, Help and close commands remain available when the aids are disabled.
 
@@ -55,7 +55,7 @@ Automated checks do not replace visual acceptance checks or human linguistic val
 
 ## License and source
 
-Vualtoo 0.4.5 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
+Vualtoo 0.4.6 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
 
 The [editable source and rebuild instructions](../../source/README.md) are included in this kit; a standalone source archive accompanies both distributions. When redistributing, retain the notices and provide access to the exact corresponding source, including for minified bundles.
 

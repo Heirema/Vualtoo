@@ -63,7 +63,7 @@ Los nombres de atributos, claves JSON, valores técnicos y códigos son idéntic
 
 | Opción | Valores y efecto |
 |---|---|
-| `mode` | `light` o `full`. Elección inicial: Full, salvo que haya una configuración o preferencia guardada aplicable. |
+| `mode` | `auto`, `light` o `full`. Auto recupera la evaluación de la página; Full sigue siendo el valor inicial si se omite el modo y no hay preferencia aplicable. |
 | `language` | `fr`, `en`, `de`, `es`, `ar`; las etiquetas regionales se reducen a su idioma. Se utiliza el inglés como alternativa. |
 | `persistence` | Booleano. Primer inicio: `false`. `true` guarda la configuración actual y sus cambios en localStorage. `false` elimina únicamente ese almacenamiento de Vualtoo. Se restaura una preferencia ya activada si la llamada no establece explícitamente esta opción. |
 | `configuration` | Cadena JSON que se vuelve a aplicar, con el esquema indicado a continuación. El motor del modo actual normaliza los valores exportados. |
@@ -153,3 +153,18 @@ El código de Vualtoo {{VERSION}} se distribuye bajo la [Mozilla Public License 
 El [código fuente editable y las instrucciones de compilación](../../source/README.md) están incluidos en este paquete; un archivo fuente independiente acompaña a ambas distribuciones. Al redistribuir, conserve los avisos y facilite el acceso al código fuente exacto, también para los bundles minificados.
 
 El ojo de Health Icons está bajo CC0-1.0; jQuery conserva su licencia MIT en el ejemplo que lo utiliza. Consulte los [avisos de terceros](../../THIRD_PARTY_NOTICES.md). La MPL no cubre automáticamente el nombre, el logotipo ni el contenido editorial del sitio.
+
+## Selección Auto: Full o Light
+
+El desarrollador puede solicitar `mode: "auto"`. Se conservan los criterios y pesos de Vualtoo: nodos, tablas y celdas, marcadores estructurales, desbordamientos, estilos en línea, profundidad y tiempo de lectura del DOM. Una puntuación de 70 o más selecciona Light; en otro caso Full. Se examinan como máximo 1.800 elementos y la disposición de los primeros 900. No es una selección por anchura de pantalla ni una certificación de accesibilidad.
+
+Con `persistence: true`, el resultado Auto se guarda por servidor y ruta durante 30 días en `VUALTOO_MODE_PAGE::…`. Con `persistence: false`, no se lee ni escribe esa caché; la evaluación sigue disponible incluso sin almacenamiento.
+
+`getResolvedMode()` devuelve `full` o `light`; `getDetectionDetails()` devuelve contadores, puntuación y rama. Los resultados guardados incluyen `fromStorage`. `getOptions().mode` conserva la política solicitada (`auto`); `state.mode` y el JSON describen la barra resuelta. `forgetPageMode()` borra solo el resultado Auto de esta página; después, `setMode("auto")` vuelve a evaluarla.
+
+```js
+const tools = await Vualtoo.createVualtoo({ mode: 'auto', persistence: true });
+console.log(tools.getResolvedMode(), tools.getDetectionDetails());
+```
+
+La creación inicial en Auto no necesita mover adicionalmente el contenido. Reevaluar una instancia con `setMode("auto")` requiere `Element.moveBefore` para conservar el foco y el estado de documentos incrustados. Sin esta función se rechaza antes de modificar nada con `VUALTOO_AUTO_REEVALUATION_UNSUPPORTED`; los modos explícitos siguen disponibles.

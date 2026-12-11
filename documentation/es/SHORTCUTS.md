@@ -1,4 +1,4 @@
-# Atajos de Vualtoo 0.4.5
+# Atajos de Vualtoo 0.4.6
 
 Los comandos utilizan **Ctrl + Alt + Mayús + tecla**. Activan los controles del motor Watoo presente, con los mismos estados y límites que los botones. La barra debe estar abierta. Una función no disponible o desactivada no puede activarse mediante su atajo. Los comandos generales On/Off, Restablecer, Ayuda y cierre siguen disponibles cuando las ayudas están desactivadas.
 
@@ -55,7 +55,7 @@ Las comprobaciones automatizadas no sustituyen las pruebas visuales ni la valida
 
 ## Licencia y código fuente
 
-El código de Vualtoo 0.4.5 se distribuye bajo la [Mozilla Public License 2.0](../../LICENSE), sin excepciones personalizadas. Se conserva la compatibilidad con licencias secundarias prevista por la licencia.
+El código de Vualtoo 0.4.6 se distribuye bajo la [Mozilla Public License 2.0](../../LICENSE), sin excepciones personalizadas. Se conserva la compatibilidad con licencias secundarias prevista por la licencia.
 
 El [código fuente editable y las instrucciones de compilación](../../source/README.md) están incluidos en este paquete; un archivo fuente independiente acompaña a ambas distribuciones. Al redistribuir, conserve los avisos y facilite el acceso al código fuente exacto, también para los bundles minificados.
 

@@ -1,4 +1,4 @@
-# Installer Vualtoo 0.4.5
+# Installer Vualtoo 0.4.6
 
 Ce guide accompagne l’édition **développement**. Le script à charger est `vualtoo.js`. Les éditions development et production ont la même API et les mêmes diagnostics ; la première est lisible pour le débogage, la seconde est minifiée.
 
@@ -163,8 +163,12 @@ Les recherches DOM et les styles de la barre ne traversent pas automatiquement l
 
 ## Licence et sources
 
-Le code de Vualtoo 0.4.5 est diffusé sous la [Mozilla Public License 2.0](../../LICENSE), sans exception personnalisée. La compatibilité avec les licences secondaires prévue par cette licence est conservée.
+Le code de Vualtoo 0.4.6 est diffusé sous la [Mozilla Public License 2.0](../../LICENSE), sans exception personnalisée. La compatibilité avec les licences secondaires prévue par cette licence est conservée.
 
 Les [sources modifiables et les instructions de reconstruction](../../source/README.md) sont incluses dans ce kit ; une archive source autonome accompagne les deux distributions. Lors d’une redistribution, conservez les mentions et donnez accès aux sources correspondant exactement au bundle distribué, y compris minifié.
 
 L’œil Health Icons est sous CC0-1.0 ; jQuery conserve sa licence MIT dans l’exemple qui l’utilise. Consultez les [mentions des composants tiers](../../THIRD_PARTY_NOTICES.md). La MPL ne s’étend pas automatiquement au nom, au logo ni aux contenus éditoriaux du site.
+
+## Sélection Auto : Full ou Light
+
+Le choix développeur **Auto** est disponible : `mode: "auto"` reprend l’évaluation Vualtoo et détermine Full ou Light pour la page. Voir la détection, la mémorisation et les méthodes dans [API.md](API.md).

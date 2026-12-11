@@ -46,6 +46,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
     </div>
     <p data-i18n="intro"></p>
     <nav class="example-mode-links" id="example-modes">
+      <a id="example-auto" href="?mode=auto" data-i18n="tryAuto">Auto</a>
       <a id="example-full" href="?mode=full" data-i18n="tryFull">Full</a>
       <a id="example-light" href="?mode=light" data-i18n="tryLight">Light</a>
     </nav>
@@ -105,7 +106,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
       const params = new URLSearchParams(location.search);
       const language = normalize(params.has('lang') ? params.get('lang') : navigator.language);
       const text = translations[language];
-      const mode = params.get('mode') === 'light' ? 'light' : 'full';
+      const mode = ['auto', 'light', 'full'].includes(params.get('mode')) ? params.get('mode') : 'full';
       document.documentElement.lang = language;
       document.documentElement.dir = text.direction;
       document.title = text.pageTitle + ' — Vualtoo {{VERSION}}';
@@ -124,6 +125,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
         selector.appendChild(option);
       });
       selector.value = language;
+      document.getElementById('example-auto').href = '?mode=auto&lang=' + language;
       document.getElementById('example-full').href = '?mode=full&lang=' + language;
       document.getElementById('example-light').href = '?mode=light&lang=' + language;
       document.getElementById('example-installation').href = 'documentation/' + language + '/INSTALLATION.md';
@@ -154,7 +156,7 @@ file, You can obtain one at https://mozilla.org/MPL/2.0/.
       window.vualtooReady.then(function (api) {
         window.vualtoo = api;
         const storage = api.state.persistenceActive ? text.storageOn : text.storageOff;
-        status.textContent = text.ready.replace('{mode}', example.mode === 'light' ? 'Light' : 'Full') + ' ' + storage;
+        status.textContent = text.ready.replace('{mode}', (example.mode === 'auto' ? 'Auto → ' : '') + (api.getResolvedMode() === 'light' ? 'Light' : 'Full')) + ' ' + storage;
       }).catch(function (error) {
         status.textContent = text.initError;
         console.error(text.consoleInitError, error);

@@ -1,4 +1,4 @@
-# Vualtoo 0.4.5 — desarrollo
+# Vualtoo 0.4.6 — desarrollo
 
 Este kit permite instalar manualmente la barra de ayudas a la lectura Vualtoo en su sitio. Incluye los modos **Full** y **Light**, los cinco idiomas y los dos diagnósticos.
 
@@ -73,8 +73,12 @@ En modo Full, el ratón sostiene la lupa por su esquina inferior derecha, con un
 
 ## Licencia y código fuente
 
-El código de Vualtoo 0.4.5 se distribuye bajo la [Mozilla Public License 2.0](../../LICENSE), sin excepciones personalizadas. Se conserva la compatibilidad con licencias secundarias prevista por la licencia.
+El código de Vualtoo 0.4.6 se distribuye bajo la [Mozilla Public License 2.0](../../LICENSE), sin excepciones personalizadas. Se conserva la compatibilidad con licencias secundarias prevista por la licencia.
 
 El [código fuente editable y las instrucciones de compilación](../../source/README.md) están incluidos en este paquete; un archivo fuente independiente acompaña a ambas distribuciones. Al redistribuir, conserve los avisos y facilite el acceso al código fuente exacto, también para los bundles minificados.
 
 El ojo de Health Icons está bajo CC0-1.0; jQuery conserva su licencia MIT en el ejemplo que lo utiliza. Consulte los [avisos de terceros](../../THIRD_PARTY_NOTICES.md). La MPL no cubre automáticamente el nombre, el logotipo ni el contenido editorial del sitio.
+
+## Selección Auto: Full o Light
+
+La opción de desarrollador **Auto** está disponible: `mode: "auto"` recupera la evaluación Vualtoo para determinar Full o Light. Consulta detección, caché y métodos en [API.md](API.md).

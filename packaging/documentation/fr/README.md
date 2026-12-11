@@ -78,3 +78,7 @@ Le code de Vualtoo {{VERSION}} est diffusé sous la [Mozilla Public License 2.0]
 Les [sources modifiables et les instructions de reconstruction](../../source/README.md) sont incluses dans ce kit ; une archive source autonome accompagne les deux distributions. Lors d’une redistribution, conservez les mentions et donnez accès aux sources correspondant exactement au bundle distribué, y compris minifié.
 
 L’œil Health Icons est sous CC0-1.0 ; jQuery conserve sa licence MIT dans l’exemple qui l’utilise. Consultez les [mentions des composants tiers](../../THIRD_PARTY_NOTICES.md). La MPL ne s’étend pas automatiquement au nom, au logo ni aux contenus éditoriaux du site.
+
+## Sélection Auto : Full ou Light
+
+Le choix développeur **Auto** est disponible : `mode: "auto"` reprend l’évaluation Vualtoo et détermine Full ou Light pour la page. Voir la détection, la mémorisation et les méthodes dans [API.md](API.md).

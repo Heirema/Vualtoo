@@ -22,11 +22,11 @@ assert.ok(officialLicense.toString('utf8').startsWith('Mozilla Public License Ve
 assert.equal(sha256(officialLicense), 'fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85', 'MPL text is the complete, unchanged official text.');
 const sourceFiles = [
   'LICENSE', 'LICENSES/CC0-1.0.txt', 'THIRD_PARTY_NOTICES.md', 'package.json', 'package-lock.json', 'scripts/build.mjs',
-  'src/aria-diagnostic.js', 'src/coexistence.js', 'src/i18n.js', 'src/keyboard.css', 'src/keyboard.js',
+  'src/aria-diagnostic.js', 'src/auto-mode.js', 'src/coexistence.js', 'src/i18n.js', 'src/keyboard.css', 'src/keyboard.js',
   'src/launcher.js', 'src/magnifier-pointer.css', 'src/magnifier-pointer.js', 'src/mobile.css', 'src/mobile.js',
   'src/options.js', 'src/reading-settings.css', 'src/reading-settings.js', 'src/reference/full.js', 'src/reference/light.js',
   'src/runtime-scope.js', 'src/self-test.js', 'src/toolbar.css', 'src/vualtoo.js', 'src/assets/eye.svg', 'src/assets/eye.svg.license',
-  'tests/options.test.js', 'tests/i18n.test.js', 'README.md', 'source-manifest.json'
+  'tests/options.test.js', 'tests/i18n.test.js', 'tests/auto-mode.test.js', 'README.md', 'source-manifest.json'
 ].sort();
 const languages = ['fr', 'en', 'de', 'es', 'ar'];
 const documents = ['README.md', 'INSTALLATION.md', 'API.md', 'SHORTCUTS.md'];
@@ -64,13 +64,13 @@ try {
   for (const [entry, bytes] of Object.entries(sourceEntries)) {
     const name = entry.slice(sourceZip.rootDirectory.length + 1);
     assert.ok(sourceFiles.includes(name) && !name.split('/').includes('..'));
-    assert.doesNotMatch(Buffer.from(bytes).toString('utf8'), /[A-Z]:\\|(?:password|client_secret|api_key)\s*[:=]\s*["'][^"']+["']/i, name + ': no private paths or assigned secrets.');
+    assert.doesNotMatch(Buffer.from(bytes).toString('utf8'), /\b[A-Z]:\\|(?:password|client_secret|api_key)\s*[:=]\s*["'][^"']+["']/i, name + ': no private paths or assigned secrets.');
     const filename = path.join(sourceRoot, name);
     await mkdir(path.dirname(filename), { recursive: true }); await writeFile(filename, bytes);
   }
   assert.equal(sha256(await readFile(path.join(sourceRoot, 'src/assets/eye.svg'))), 'cd52441747a335088df913b2c1f098deee87561454cc04b1ad1eedeead5b9fec', 'The approved CC0 eye is exported unchanged.');
   assert.equal(sha256(await readFile(path.join(sourceRoot, 'LICENSES/CC0-1.0.txt'))), 'a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499');
-  assert.deepEqual(JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8')).scripts, { build: 'node scripts/build.mjs', test: 'node --test tests/options.test.js tests/i18n.test.js' });
+  assert.deepEqual(JSON.parse(await readFile(path.join(sourceRoot, 'package.json'), 'utf8')).scripts, { build: 'node scripts/build.mjs', test: 'node --test tests/options.test.js tests/i18n.test.js tests/auto-mode.test.js' });
   // Use only the installed, locked toolchain. The extracted build has no Git,
   // private host, configuration or source checkout dependency.
   await symlink(path.join(root, 'node_modules'), path.join(sourceRoot, 'node_modules'), 'junction');

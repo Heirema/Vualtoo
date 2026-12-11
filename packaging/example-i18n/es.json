@@ -47,5 +47,6 @@
   "storageOn": "El almacenamiento local está activo.",
   "storageOff": "El almacenamiento local no está disponible en este contexto; la barra sigue siendo utilizable.",
   "initError": "La inicialización de Vualtoo ha fallado. Consulte la consola del navegador y la guía de instalación.",
-  "consoleInitError": "No se puede inicializar Vualtoo:"
+  "consoleInitError": "No se puede inicializar Vualtoo:",
+  "tryAuto": "Evaluar automáticamente"
 }

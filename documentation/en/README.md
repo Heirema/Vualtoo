@@ -1,4 +1,4 @@
-# Vualtoo 0.4.5 — development
+# Vualtoo 0.4.6 — development
 
 This kit lets you manually install the Vualtoo reading assistance toolbar on your website. It includes **Full** and **Light** modes, all five languages and both diagnostics.
 
@@ -73,8 +73,12 @@ In Full mode, the mouse holds the magnifier at its lower-right corner, with a sm
 
 ## License and source
 
-Vualtoo 0.4.5 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
+Vualtoo 0.4.6 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
 
 The [editable source and rebuild instructions](../../source/README.md) are included in this kit; a standalone source archive accompanies both distributions. When redistributing, retain the notices and provide access to the exact corresponding source, including for minified bundles.
 
 The Health Icons eye is under CC0-1.0; jQuery retains its MIT license in the example using it. Read the [third-party notices](../../THIRD_PARTY_NOTICES.md). The MPL does not automatically cover the name, logo or website editorial content.
+
+## Auto selection: Full or Light
+
+The developer **Auto** choice is available: `mode: "auto"` restores the Vualtoo assessment to determine Full or Light for the page. See detection, caching and instance methods in [API.md](API.md).

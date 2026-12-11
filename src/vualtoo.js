@@ -15,11 +15,12 @@ import { installKeyboard } from './keyboard.js';
 import { acquireVualtooPresence } from './coexistence.js';
 import { createMobileSupport } from './mobile.js';
 import { createMagnifierPointer } from './magnifier-pointer.js';
+import { resolveAutoMode, forgetAutoMode } from './auto-mode.js';
 
 const instances = new WeakMap();
 export async function createVualtoo(input = {}) {
   function validateOptions(options) {
-    if (options.mode !== undefined && !['light', 'full'].includes(options.mode)) throw validationError('mode');
+    if (options.mode !== undefined && !['auto', 'light', 'full'].includes(options.mode)) throw validationError('mode');
     if (options.language !== undefined && typeof options.language !== 'string') throw validationError('language');
     if (options.persistence !== undefined && typeof options.persistence !== 'boolean') throw validationError('persistence');
     if (options.onConfigurationChange !== undefined && typeof options.onConfigurationChange !== 'function') throw validationError('callback');
@@ -40,10 +41,10 @@ export async function createVualtoo(input = {}) {
   try { if (stored) savedConfiguration = parseConfiguration(stored.configuration); } catch { stored = null; }
   const explicitConfiguration = input.configuration === undefined || input.configuration === '' ? null : parseConfiguration(input.configuration);
   const mayRestore = input.persistence !== false && !!stored;
-  let mode = input.mode ?? explicitConfiguration?.mode ?? (mayRestore ? stored.mode : null) ?? 'full';
+  let requestedMode = input.mode ?? explicitConfiguration?.mode ?? (mayRestore ? stored.mode : null) ?? 'full';
   let language = resolveLanguage(input.language ?? (mayRestore ? stored.language : null) ?? doc.documentElement.lang ?? win.navigator.language);
   let persistence = input.persistence ?? mayRestore;
-  validateOptions({ mode, language, persistence });
+  validateOptions({ mode: requestedMode, language, persistence });
   if (!doc.body) throw new Error('Vualtoo requires a document body.');
   const presence = await acquireVualtooPresence(doc, { provider: 'site' });
   const rollback = [];
@@ -53,6 +54,8 @@ export async function createVualtoo(input = {}) {
   stopAttempt = () => { destroyed = true; changing = true; };
   let persistenceActive = false, notifying = false, onConfigurationChange = input.onConfigurationChange;
   let auditing = false, ariaAnnounced = false;
+  let modeDetection = requestedMode === 'auto' ? resolveAutoMode(doc, { persistence }) : { branch: requestedMode, score: -1, forced: true };
+  let mode = modeDetection.branch;
   let readingSettings, keyboard, mobile, magnifierPointer;
   let readingPreferences = { ...READING_DEFAULTS };
   let selfAnnounced = false;
@@ -68,13 +71,14 @@ export async function createVualtoo(input = {}) {
   }
   doc.body.prepend(host);
   rollback.push(() => host.replaceWith(...host.childNodes));
-  const launchers = createLaunchers(doc, button => {
+  const installLaunchers = () => createLaunchers(doc, button => {
     if (!selfAnnounced) {
       selfAnnounced = true;
       win.console.info('Vualtoo - Self-diagnosis - Execute : VUALTOO_TEST.runActive()');
     }
     open(button);
   }, () => language, LAUNCHER_SVG);
+  let launchers = installLaunchers();
   rollback.push(() => launchers.destroy());
 
   function nativeConfiguration() {
@@ -88,7 +92,7 @@ export async function createVualtoo(input = {}) {
     return { ...actual, ...fullPreferences, ...readingPreferences };
   }
   function getConfiguration() { return JSON.stringify(currentConfiguration()); }
-  function getOptions() { return { mode, language, persistence, configuration: getConfiguration() }; }
+  function getOptions() { return { mode: requestedMode, language, persistence, configuration: getConfiguration() }; }
   function isOpen() {
     const bar = doc.getElementById('vualtoo-bar');
     return !!bar && win.getComputedStyle(bar).display !== 'none';
@@ -277,11 +281,20 @@ export async function createVualtoo(input = {}) {
   }
   async function setMode(next) {
     validateOptions({ mode: next });
-    if (destroyed || next === mode) return;
+    if (destroyed) return;
+    if (next === 'auto' && typeof doc.body.moveBefore !== 'function') {
+      throw Object.assign(new Error('Safe Auto reassessment requires Element.moveBefore.'), { code: 'VUALTOO_AUTO_REEVALUATION_UNSUPPORTED' });
+    }
+    if (next !== 'auto' && next === mode) {
+      requestedMode = next; modeDetection = { branch: next, score: -1, forced: true }; notify(); return;
+    }
     const wasOpen = isOpen(), position = view(), config = currentConfiguration();
     changing = true; transitionView = position;
     try {
-      clearEngine(); mode = next; build(config);
+      clearEngine(); requestedMode = next;
+      // Remove this engine's effects before evaluating the page again.
+      modeDetection = next === 'auto' ? assessPage() : { branch: next, score: -1, forced: true };
+      mode = modeDetection.branch; build(config);
       if (wasOpen) {
         const opener = launchers.buttons[0] || neutralOpener;
         win.WATOO_V4_OPENER = opener;
@@ -290,6 +303,32 @@ export async function createVualtoo(input = {}) {
       restoreView(position);
     } finally { changing = false; transitionView = null; }
     notify();
+  }
+  function assessPage() {
+    // The Watoo bootstrap assesses the page before inserting its toolbar.
+    // Recreate that layout temporarily, including body > … CSS selectors.
+    launchers.destroy();
+    const controls = [...doc.querySelectorAll('[data-vualtoo-ui]')]
+      .filter(node => !node.parentElement?.closest('[data-vualtoo-ui]'))
+      .map(node => {
+        const anchor = doc.createComment('vualtoo-assessment');
+        node.replaceWith(anchor); return { node, anchor };
+      });
+    const children = [...host.childNodes], next = host.nextSibling;
+    const move = (parent, node, before) => {
+      // The guard above prevents a destructive fallback on older browsers.
+      parent.moveBefore(node, before);
+    };
+    try {
+      for (const child of children) move(doc.body, child, host);
+      host.remove();
+      return resolveAutoMode(doc, { persistence });
+    } finally {
+      doc.body.insertBefore(host, next?.parentNode === doc.body ? next : null);
+      for (const child of children) move(host, child, null);
+      for (const { node, anchor } of controls) anchor.replaceWith(node);
+      launchers = installLaunchers();
+    }
   }
   async function applyConfiguration(value) {
     const parsed = parseConfiguration(value);
@@ -306,20 +345,23 @@ export async function createVualtoo(input = {}) {
     for (const key of Object.keys(options)) if (!allowed.includes(key)) throw validationError('unknownOption', key);
     validateOptions(options);
     const configuration = options.configuration === undefined ? null : parseConfiguration(options.configuration);
-    const nextMode = options.mode ?? configuration?.mode ?? mode;
+    const nextMode = options.mode ?? (requestedMode === 'auto' ? 'auto' : configuration?.mode ?? requestedMode);
     if (options.language !== undefined) language = resolveLanguage(options.language);
     if (options.onConfigurationChange !== undefined) onConfigurationChange = options.onConfigurationChange;
     if (options.persistence !== undefined) {
       persistence = options.persistence;
       if (!persistence && !auditing) try { win.localStorage.removeItem(STORAGE_KEY); } catch { /* Optional browser storage. */ }
     }
-    if (nextMode !== mode) await setMode(nextMode);
-    if (configuration) await applyConfiguration({ ...configuration, mode: nextMode });
+    if (nextMode !== requestedMode) await setMode(nextMode);
+    if (configuration) await applyConfiguration({ ...configuration, mode });
     help.textContent = helpMarkdown(language, mode); localization.refresh(); notify();
     return getOptions();
   }
   const api = {
     open, close, setMode, setOptions, getOptions, applyConfiguration, getConfiguration,
+    getResolvedMode: () => mode,
+    getDetectionDetails: () => ({ ...modeDetection }),
+    forgetPageMode: () => forgetAutoMode(doc),
     get state() { return state(); },
     destroy() {
       if (destroyed) return;
@@ -368,7 +410,7 @@ export async function createVualtoo(input = {}) {
   async function beginAudit() {
     if (auditing) throw new Error('An active audit is already running.');
     readingSettings.close();
-    const snapshot = { configuration: getConfiguration(), fullPreferences: { ...fullPreferences }, deferredColumn, opened: isOpen(), position: view() };
+    const snapshot = { configuration: getConfiguration(), fullPreferences: { ...fullPreferences }, deferredColumn, opened: isOpen(), position: view(), requestedMode, modeDetection };
     auditing = true;
     return snapshot;
   }
@@ -377,6 +419,7 @@ export async function createVualtoo(input = {}) {
     try {
       await applyConfiguration(snapshot.configuration);
       if (destroyed) return;
+      requestedMode = snapshot.requestedMode; modeDetection = snapshot.modeDetection;
       fullPreferences = { ...snapshot.fullPreferences };
       deferredColumn = snapshot.deferredColumn;
       if (snapshot.opened && !isOpen()) open();

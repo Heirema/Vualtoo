@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.4.5",
+  "version": "0.4.6",
   "inputs": {
     "src/reference/full.js": "b8472f3366b4b6871a1328c7eaf5f6864319b2d0db8e2a8abd81262df4e9dbe1",
     "src/reference/light.js": "b1ae79f8739b2fd82a4f211d27d0ecc4022ab491a610d09947ddb860bff8af9a",
@@ -9,27 +9,28 @@
     "src/mobile.js": "2c44706a196764d4340e5c0835cb4e84420a9f75c9bb230562310552850d45c0",
     "src/magnifier-pointer.js": "ecb4cd465e9fed5cf6ad6028695996c0bb4044b286a0ad64831585a9513eb019",
     "src/options.js": "73310cfb6819f9c1ff006646059ef680d5c79e0590992ab30ffc89042cae17eb",
-    "src/i18n.js": "b14ead13ca71bc8cb3ec52e90c1fa97c4689a494388db6f522a9ba89fc4d695b",
+    "src/i18n.js": "f041f79867d66ff47e865874f27fb0ecefff535f8a563e2c1d2ae905c6e2b55d",
     "src/launcher.js": "328ff10b2f4c19eb75cc4eed4e69639831be09eb230cc4a87a0857ce143e60c3",
     "src/aria-diagnostic.js": "db32fe7393f1f5c79b812ccb25ea934bd8cdbe82664289039e45a035588f2fd6",
     "src/self-test.js": "d26b0b79b0ba03047f1682ec9617e37e00f9be93940cd35a7c483accd14a1130",
     "src/runtime-scope.js": "06e7b1df481de09f653a1949c6ec7506d43ac3de1c0bb4c671ae6ee309075b5d",
     "src/coexistence.js": "dd8206f958f67fa9e819cd577988db6c768162390636000c7ee0c7b94a7ae367",
-    "src/vualtoo.js": "baa6bd3f301a22494847e7629f58c0c4adf22106200b72be914881b80843d666",
+    "src/auto-mode.js": "3f1c7a8f8349cb4bceb8053c1ca713c0f4d2def4bfe1070bbb467a90bd4845f7",
+    "src/vualtoo.js": "aa345394bb7ce8314616f263ae1cbce7bb3cf0ba9786578a96f5656117f6f1df",
     "src/toolbar.css": "3b65dc345704f0fe2912b5d1224ec3248a26bece5c3c2b294c27a4a326f1cb10",
     "src/reading-settings.css": "265a2fb99b3397e961546c358124bee406641f44b0ca96309a430e1be0be6154",
     "src/keyboard.css": "29bc7b1f290de1c4764f26471b9a448bf169f65dae684dc90116823e6aed7af8",
     "src/mobile.css": "4a6c9961aac36966dd36e510aa64ea62c6e99f0f1e76eaf7ba0d2c60e55f4a99",
     "src/magnifier-pointer.css": "e4565dfa4c985ad0b4f730f3b2905c438f25343af7cae13a5e82a256d10ee2bf",
     "src/assets/eye.svg": "cd52441747a335088df913b2c1f098deee87561454cc04b1ad1eedeead5b9fec",
-    "package.json": "81581155902799a0a04cbe12a3d05f73b7b33ac3a44d5490bc342b82626cb4ed",
-    "package-lock.json": "140de1dc3ec13fcd2de8a03fc77956f4163dc1b56df9c20c641d12907336d2ec",
-    "scripts/build.mjs": "8afef4113ec205b85686932506cdac474969363b4c693943a73af3fde653ce1a"
+    "package.json": "6e5003cb2cc03d342cfe0accdfd1e801ce123bf3a996e35bdcb10695eeafe3f2",
+    "package-lock.json": "9e835226716df5015d4e7f2b48fffb4468492b15fd870bb5218db3cd608e2f53",
+    "scripts/build.mjs": "1861c9761c61820128ef60c2dbfb33adce3e4a61588905f5a5b65592e0956ba3"
   },
   "outputs": {
-    "dist/development/vualtoo.js": "b621d36ae45c24b35b98c4ebe2a4d92446a9679680a10dc48bde77057f83c024",
+    "dist/development/vualtoo.js": "ee7e0cbdf8e3c4fd7cebbd6f4c3c4024b3efb7e35138bb91356578a88691569f",
     "dist/development/toolbar.css": "965c0ae75d75558d441dbbb7d62013c61353c590e8c0bea8c32f84b2d27377f3",
-    "dist/production/vualtoo.js": "915066f58119c66d1fa8cba4b14f0842ecfc91dddfe264697b9213f08f3d91b5",
+    "dist/production/vualtoo.js": "2d4486dc4d56d3cf572f9b622a5b0593329dad9a4f8e3efa4d1a559d41f308d0",
     "dist/production/toolbar.css": "965c0ae75d75558d441dbbb7d62013c61353c590e8c0bea8c32f84b2d27377f3"
   }
 }

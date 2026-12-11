@@ -1,5 +1,5 @@
-/*! Vualtoo v0.4.5 | development | Heirema | SPDX-License-Identifier: MPL-2.0 AND CC0-1.0
- * Corresponding source: https://vualtoo.com/downloads/vualtoo-0.4.5-source.zip (also source/README.md in the complete kit).
+/*! Vualtoo v0.4.6 | development | Heirema | SPDX-License-Identifier: MPL-2.0 AND CC0-1.0
+ * Corresponding source: https://vualtoo.com/downloads/vualtoo-0.4.6-source.zip (also source/README.md in the complete kit).
  */
 (function() {
     const BUILD_EDITION = "development";
@@ -10026,7 +10026,7 @@
         "errors.unknownConfigurationKey": [ "Clé de configuration inconnue : {field}.", "Unknown configuration key: {field}.", "Unbekannter Konfigurationsschlüssel: {field}.", "Clave de configuración desconocida: {field}.", "مفتاح تهيئة غير معروف: {field}." ],
         "errors.schema": [ "Le schéma de configuration n’est pas pris en charge.", "The configuration schema is not supported.", "Das Konfigurationsschema wird nicht unterstützt.", "El esquema de configuración no es compatible.", "مخطط التهيئة غير مدعوم." ],
         "errors.configurationVersion": [ "La version de configuration n’est pas prise en charge.", "The configuration version is not supported.", "Die Konfigurationsversion wird nicht unterstützt.", "La versión de configuración no es compatible.", "إصدار التهيئة غير مدعوم." ],
-        "errors.mode": [ "Le mode doit être « light » ou « full ».", 'The mode must be "light" or "full".', 'Der Modus muss "light" oder "full" sein.', 'El modo debe ser "light" o "full".', 'يجب أن يكون الوضع "light" أو "full".' ],
+        "errors.mode": [ "Mode invalide : auto, light ou full dans les options ; light ou full dans la configuration résolue.", "Invalid mode: auto, light or full in options; light or full in resolved configuration.", "Ungültiger Modus: auto, light oder full in Optionen; light oder full in der aufgelösten Konfiguration.", "Modo no válido: auto, light o full en las opciones; light o full en la configuración resuelta.", "وضع غير صالح: auto أو light أو full في الخيارات؛ وlight أو full في الإعدادات المحسومة." ],
         "errors.boolean": [ "La valeur de {field} doit être un booléen.", "The value of {field} must be a boolean.", "Der Wert von {field} muss ein boolescher Wert sein.", "El valor de {field} debe ser booleano.", "يجب أن تكون قيمة {field} منطقية." ],
         "errors.zoom": [ "Le zoom du texte doit être un entier compris entre -2 et 5.", "Text zoom must be an integer between -2 and 5.", "Der Textzoom muss eine ganze Zahl zwischen -2 und 5 sein.", "El zoom del texto debe ser un entero entre -2 y 5.", "يجب أن يكون تكبير النص عددا صحيحا بين -2 و5." ],
         "errors.value": [ "La valeur de {field} est invalide.", "The value of {field} is invalid.", "Der Wert von {field} ist ungültig.", "El valor de {field} no es válido.", "قيمة {field} غير صالحة." ],
@@ -12336,6 +12336,106 @@
             for (const field of PRESENCE_FIELDS) root.setAttribute(presenceAttribute(field), values[field]);
         }
     }
+    /* SPDX-License-Identifier: MPL-2.0 — Heirema
+ * Auto detection restored from the supplied Watoo V4 bootstrap.
+ * Original weights, scan limits, threshold and 30-day resolution are preserved.
+ */    function scoreAutoMode(m = {}) {
+        return Math.min(35, Math.floor((m.nodes || 0) / 80)) + Math.min(25, Math.floor((m.td || 0) / 25)) + Math.min(18, (m.tables || 0) * 3) + (m.ctz ? 28 : 0) + (m.tb ? 20 : 0) + Math.min(20, (m.overflow || 0) * 4) + Math.min(12, (m.wide || 0) * 2) + Math.min(10, Math.floor((m.inline || 0) / 150)) + (m.depth > 18 ? 8 : 0) + (m.scanMs > 30 ? 10 : 0);
+    }
+    function detectAutoMode(doc) {
+        const win = doc.defaultView;
+        const clock = () => win.performance?.now ? win.performance.now() : Date.now();
+        const t0 = clock(), all = doc.body ? doc.body.getElementsByTagName("*") : [];
+        const max = Math.min(all.length, 1800);
+        let tables = 0, tr = 0, td = 0, ctz = 0, tb = 0, overflow = 0, inline = 0, wide = 0, depth = 0;
+        for (let i = 0; i < max; i++) {
+            const e = all[i], tag = e.tagName?.toUpperCase();
+            if (!tag) continue;
+            if (tag === "TABLE") tables++;
+            if (tag === "TR") tr++;
+            if (tag === "TD" || tag === "TH") td++;
+            if (e.id && /^ctz/i.test(e.id)) ctz++;
+            if (e.id && /_TB$/i.test(e.id)) tb++;
+            if (e.getAttribute("style")) inline++;
+            try {
+                if (i < 900) {
+                    const cs = win.getComputedStyle(e);
+                    if (/(auto|scroll|overlay)/.test(cs.overflowY + cs.overflowX) && (e.scrollHeight > e.clientHeight + 8 || e.scrollWidth > e.clientWidth + 8)) overflow++;
+                    if (e.scrollWidth > e.clientWidth + 80) wide++;
+                    let d = 0, n = e;
+                    while (n && n !== doc.body && d < 40) {
+                        d++;
+                        n = n.parentElement;
+                    }
+                    if (d > depth) depth = d;
+                }
+            } catch {/* Native Watoo tolerates individual layout-read failures. */}
+        }
+        const dt = clock() - t0;
+        const metrics = {
+            nodes: all.length,
+            scanned: max,
+            tables: tables,
+            tr: tr,
+            td: td,
+            ctz: ctz,
+            tb: tb,
+            overflow: overflow,
+            wide: wide,
+            inline: inline,
+            depth: depth,
+            scanMs: dt
+        };
+        const score = scoreAutoMode(metrics);
+        return {
+            ...metrics,
+            scanMs: Math.round(dt),
+            score: score,
+            branch: score >= 70 ? "light" : "full"
+        };
+    }
+    function autoModePageKey(doc) {
+        const location = doc.defaultView.location;
+        return "VUALTOO_MODE_PAGE::" + location.host + "::" + location.pathname;
+    }
+    function resolveAutoMode(doc, {persistence: persistence = true, now: now = Date.now()} = {}) {
+        const win = doc.defaultView, key = autoModePageKey(doc);
+        let stored = {};
+        if (persistence) try {
+            stored = JSON.parse(win.localStorage?.getItem(key) || "{}") || {};
+        } catch {/* Optional storage. */}
+        if (stored.modeForce && /^(light|full)$/.test(stored.modeForce)) return {
+            score: stored.lastScore || -1,
+            branch: stored.modeForce,
+            fromStorage: true,
+            modeForce: stored.modeForce
+        };
+        if (/^(light|full)$/.test(stored.lastResolved) && stored.updatedAt) {
+            const age = now - Date.parse(stored.updatedAt);
+            if (!Number.isNaN(age) && age < 30 * 24 * 3600 * 1e3) return {
+                score: stored.lastScore || -1,
+                branch: stored.lastResolved,
+                fromStorage: true
+            };
+        }
+        const details = detectAutoMode(doc);
+        if (persistence) try {
+            win.localStorage?.setItem(key, JSON.stringify({
+                modeForce: "auto",
+                lastResolved: details.branch,
+                lastScore: details.score,
+                details: details,
+                updatedAt: new Date(now).toISOString()
+            }));
+        } catch {/* Detection remains available when storage is disabled. */}
+        return details;
+    }
+    function forgetAutoMode(doc) {
+        const win = doc.defaultView;
+        try {
+            win.localStorage?.removeItem(autoModePageKey(doc));
+        } catch {/* Optional storage. */}
+    }
     /*
  * SPDX-License-Identifier: MPL-2.0
  * This Source Code Form is subject to the terms of the Mozilla Public
@@ -12344,7 +12444,7 @@
  */    const instances = new WeakMap;
     async function createVualtoo(input = {}) {
         function validateOptions(options) {
-            if (options.mode !== undefined && ![ "light", "full" ].includes(options.mode)) throw validationError("mode");
+            if (options.mode !== undefined && ![ "auto", "light", "full" ].includes(options.mode)) throw validationError("mode");
             if (options.language !== undefined && typeof options.language !== "string") throw validationError("language");
             if (options.persistence !== undefined && typeof options.persistence !== "boolean") throw validationError("persistence");
             if (options.onConfigurationChange !== undefined && typeof options.onConfigurationChange !== "function") throw validationError("callback");
@@ -12373,11 +12473,11 @@
         }
         const explicitConfiguration = input.configuration === undefined || input.configuration === "" ? null : parseConfiguration(input.configuration);
         const mayRestore = input.persistence !== false && !!stored;
-        let mode = input.mode ?? explicitConfiguration?.mode ?? (mayRestore ? stored.mode : null) ?? "full";
+        let requestedMode = input.mode ?? explicitConfiguration?.mode ?? (mayRestore ? stored.mode : null) ?? "full";
         let language = resolveLanguage(input.language ?? (mayRestore ? stored.language : null) ?? doc.documentElement.lang ?? win.navigator.language);
         let persistence = input.persistence ?? mayRestore;
         validateOptions({
-            mode: mode,
+            mode: requestedMode,
             language: language,
             persistence: persistence
         });
@@ -12395,6 +12495,14 @@
             };
             let persistenceActive = false, notifying = false, onConfigurationChange = input.onConfigurationChange;
             let auditing = false, ariaAnnounced = false;
+            let modeDetection = requestedMode === "auto" ? resolveAutoMode(doc, {
+                persistence: persistence
+            }) : {
+                branch: requestedMode,
+                score: -1,
+                forced: true
+            };
+            let mode = modeDetection.branch;
             let readingSettings, keyboard, mobile, magnifierPointer;
             let readingPreferences = {
                 ...READING_DEFAULTS
@@ -12413,13 +12521,14 @@
             }
             doc.body.prepend(host);
             rollback.push(() => host.replaceWith(...host.childNodes));
-            const launchers = createLaunchers(doc, button => {
+            const installLaunchers = () => createLaunchers(doc, button => {
                 if (!selfAnnounced) {
                     selfAnnounced = true;
                     win.console.info("Vualtoo - Self-diagnosis - Execute : VUALTOO_TEST.runActive()");
                 }
                 open(button);
             }, () => language, LAUNCHER_SVG);
+            let launchers = installLaunchers();
             rollback.push(() => launchers.destroy());
             function nativeConfiguration() {
                 return scope.run(() => mode === "full" ? win.Watoo.getConfig() : JSON.parse(win.WatooGetConfigJSON()));
@@ -12440,7 +12549,7 @@
             }
             function getOptions() {
                 return {
-                    mode: mode,
+                    mode: requestedMode,
                     language: language,
                     persistence: persistence,
                     configuration: getConfiguration()
@@ -12723,13 +12832,35 @@
                 validateOptions({
                     mode: next
                 });
-                if (destroyed || next === mode) return;
+                if (destroyed) return;
+                if (next === "auto" && typeof doc.body.moveBefore !== "function") {
+                    throw Object.assign(new Error("Safe Auto reassessment requires Element.moveBefore."), {
+                        code: "VUALTOO_AUTO_REEVALUATION_UNSUPPORTED"
+                    });
+                }
+                if (next !== "auto" && next === mode) {
+                    requestedMode = next;
+                    modeDetection = {
+                        branch: next,
+                        score: -1,
+                        forced: true
+                    };
+                    notify();
+                    return;
+                }
                 const wasOpen = isOpen(), position = view(), config = currentConfiguration();
                 changing = true;
                 transitionView = position;
                 try {
                     clearEngine();
-                    mode = next;
+                    requestedMode = next;
+                    // Remove this engine's effects before evaluating the page again.
+                                        modeDetection = next === "auto" ? assessPage() : {
+                        branch: next,
+                        score: -1,
+                        forced: true
+                    };
+                    mode = modeDetection.branch;
                     build(config);
                     if (wasOpen) {
                         const opener = launchers.buttons[0] || neutralOpener;
@@ -12742,6 +12873,36 @@
                     transitionView = null;
                 }
                 notify();
+            }
+            function assessPage() {
+                // The Watoo bootstrap assesses the page before inserting its toolbar.
+                // Recreate that layout temporarily, including body > … CSS selectors.
+                launchers.destroy();
+                const controls = [ ...doc.querySelectorAll("[data-vualtoo-ui]") ].filter(node => !node.parentElement?.closest("[data-vualtoo-ui]")).map(node => {
+                    const anchor = doc.createComment("vualtoo-assessment");
+                    node.replaceWith(anchor);
+                    return {
+                        node: node,
+                        anchor: anchor
+                    };
+                });
+                const children = [ ...host.childNodes ], next = host.nextSibling;
+                const move = (parent, node, before) => {
+                    // The guard above prevents a destructive fallback on older browsers.
+                    parent.moveBefore(node, before);
+                };
+                try {
+                    for (const child of children) move(doc.body, child, host);
+                    host.remove();
+                    return resolveAutoMode(doc, {
+                        persistence: persistence
+                    });
+                } finally {
+                    doc.body.insertBefore(host, next?.parentNode === doc.body ? next : null);
+                    for (const child of children) move(host, child, null);
+                    for (const {node: node, anchor: anchor} of controls) anchor.replaceWith(node);
+                    launchers = installLaunchers();
+                }
             }
             async function applyConfiguration(value) {
                 const parsed = parseConfiguration(value);
@@ -12767,7 +12928,7 @@
                 for (const key of Object.keys(options)) if (!allowed.includes(key)) throw validationError("unknownOption", key);
                 validateOptions(options);
                 const configuration = options.configuration === undefined ? null : parseConfiguration(options.configuration);
-                const nextMode = options.mode ?? configuration?.mode ?? mode;
+                const nextMode = options.mode ?? (requestedMode === "auto" ? "auto" : configuration?.mode ?? requestedMode);
                 if (options.language !== undefined) language = resolveLanguage(options.language);
                 if (options.onConfigurationChange !== undefined) onConfigurationChange = options.onConfigurationChange;
                 if (options.persistence !== undefined) {
@@ -12776,10 +12937,10 @@
                         win.localStorage.removeItem(STORAGE_KEY);
                     } catch {/* Optional browser storage. */}
                 }
-                if (nextMode !== mode) await setMode(nextMode);
+                if (nextMode !== requestedMode) await setMode(nextMode);
                 if (configuration) await applyConfiguration({
                     ...configuration,
-                    mode: nextMode
+                    mode: mode
                 });
                 help.textContent = helpMarkdown(language, mode);
                 localization.refresh();
@@ -12794,6 +12955,11 @@
                 getOptions: getOptions,
                 applyConfiguration: applyConfiguration,
                 getConfiguration: getConfiguration,
+                getResolvedMode: () => mode,
+                getDetectionDetails: () => ({
+                    ...modeDetection
+                }),
+                forgetPageMode: () => forgetAutoMode(doc),
                 get state() {
                     return state();
                 },
@@ -12865,7 +13031,9 @@
                     },
                     deferredColumn: deferredColumn,
                     opened: isOpen(),
-                    position: view()
+                    position: view(),
+                    requestedMode: requestedMode,
+                    modeDetection: modeDetection
                 };
                 auditing = true;
                 return snapshot;
@@ -12875,6 +13043,8 @@
                 try {
                     await applyConfiguration(snapshot.configuration);
                     if (destroyed) return;
+                    requestedMode = snapshot.requestedMode;
+                    modeDetection = snapshot.modeDetection;
                     fullPreferences = {
                         ...snapshot.fullPreferences
                     };
@@ -12928,7 +13098,7 @@
         resolveLanguage: resolveLanguage,
         translate: translate,
         formatError: formatError,
-        version: "0.4.5",
+        version: "0.4.6",
         edition: BUILD_EDITION,
         coexistence: {
             protocol: COEXISTENCE_PROTOCOL,

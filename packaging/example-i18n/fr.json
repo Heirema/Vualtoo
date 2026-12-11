@@ -47,5 +47,6 @@
   "storageOn": "La mémorisation locale est active.",
   "storageOff": "La mémorisation locale est indisponible dans ce contexte ; la barre reste utilisable.",
   "initError": "L’initialisation de Vualtoo a échoué. Consultez la console du navigateur et le guide d’installation.",
-  "consoleInitError": "Initialisation de Vualtoo impossible :"
+  "consoleInitError": "Initialisation de Vualtoo impossible :",
+  "tryAuto": "Évaluer automatiquement"
 }

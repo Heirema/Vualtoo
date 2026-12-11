@@ -1,4 +1,4 @@
-# Vualtoo-Tastenkürzel 0.4.5
+# Vualtoo-Tastenkürzel 0.4.6
 
 Die Befehle verwenden **Strg + Alt + Umschalt + Taste**. Sie aktivieren die Bedienelemente der jeweils vorhandenen Watoo-Engine mit denselben Zuständen und Einschränkungen wie die Schaltflächen. Die Werkzeugleiste muss geöffnet sein. Eine nicht verfügbare oder deaktivierte Funktion lässt sich nicht über ihr Tastenkürzel aktivieren. Die allgemeinen Befehle Ein/Aus, Zurücksetzen, Hilfe und Schließen bleiben auch bei ausgeschalteten Hilfen nutzbar.
 
@@ -55,7 +55,7 @@ Automatisierte Prüfungen ersetzen weder die visuelle Abnahme noch die menschlic
 
 ## Lizenz und Quellcode
 
-Der Code von Vualtoo 0.4.5 wird unter der [Mozilla Public License 2.0](../../LICENSE) ohne individuelle Ausnahme bereitgestellt. Die vorgesehene Kompatibilität mit Sekundärlizenzen bleibt erhalten.
+Der Code von Vualtoo 0.4.6 wird unter der [Mozilla Public License 2.0](../../LICENSE) ohne individuelle Ausnahme bereitgestellt. Die vorgesehene Kompatibilität mit Sekundärlizenzen bleibt erhalten.
 
 Der [bearbeitbare Quellcode und die Build-Anleitung](../../source/README.md) sind in diesem Paket enthalten; ein eigenständiges Quellcodearchiv begleitet beide Distributionen. Bei einer Weitergabe sind die Hinweise beizubehalten und die genau zugehörigen Quellen zugänglich zu machen, auch bei minimierten Bundles.
 

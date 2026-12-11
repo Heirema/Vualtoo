@@ -1,4 +1,4 @@
-# Vualtoo-API 0.4.5 — Entwicklung
+# Vualtoo-API 0.4.6 — Entwicklung
 
 ## Erweiterung laden
 
@@ -63,7 +63,7 @@ Attributnamen, JSON-Schlüssel, technische Werte und Codes sind in allen Sprache
 
 | Option | Werte und Wirkung |
 |---|---|
-| `mode` | `light` oder `full`. Anfangsmodus: Full, sofern keine anwendbare Konfiguration oder gespeicherte Einstellung vorliegt. |
+| `mode` | `auto`, `light` oder `full`. Auto übernimmt die Seitenauswertung; ohne Modus und passende Voreinstellung bleibt Full der Anfangswert. |
 | `language` | `fr`, `en`, `de`, `es`, `ar`; regionale Sprach-Tags werden auf ihre Sprache zurückgeführt. Rückfallsprache ist Englisch. |
 | `persistence` | Boolescher Wert. Beim ersten Start: `false`. `true` speichert die aktuelle Konfiguration und ihre Änderungen in localStorage. `false` löscht nur diese Vualtoo-Speicherung. Eine zuvor aktivierte Einstellung wird wiederhergestellt, wenn der Aufruf diese Option nicht ausdrücklich festlegt. |
 | `configuration` | Wieder einzulesende JSON-Zeichenfolge gemäß dem folgenden Schema. Die exportierten Werte werden von der Engine des aktuellen Modus normalisiert. |
@@ -148,8 +148,23 @@ Der ARIA-Hinweis erscheint in beiden Paketen einmalig beim ersten Öffnen der We
 
 ## Lizenz und Quellcode
 
-Der Code von Vualtoo 0.4.5 wird unter der [Mozilla Public License 2.0](../../LICENSE) ohne individuelle Ausnahme bereitgestellt. Die vorgesehene Kompatibilität mit Sekundärlizenzen bleibt erhalten.
+Der Code von Vualtoo 0.4.6 wird unter der [Mozilla Public License 2.0](../../LICENSE) ohne individuelle Ausnahme bereitgestellt. Die vorgesehene Kompatibilität mit Sekundärlizenzen bleibt erhalten.
 
 Der [bearbeitbare Quellcode und die Build-Anleitung](../../source/README.md) sind in diesem Paket enthalten; ein eigenständiges Quellcodearchiv begleitet beide Distributionen. Bei einer Weitergabe sind die Hinweise beizubehalten und die genau zugehörigen Quellen zugänglich zu machen, auch bei minimierten Bundles.
 
 Das Augensymbol von Health Icons steht unter CC0-1.0; jQuery behält im entsprechenden Beispiel seine MIT-Lizenz. Lesen Sie die [Hinweise zu Drittkomponenten](../../THIRD_PARTY_NOTICES.md). Die MPL gilt nicht automatisch für den Namen, das Logo oder redaktionelle Website-Inhalte.
+
+## Auto-Auswahl: Full oder Light
+
+Entwickler können `mode: "auto"` angeben. Die Kriterien und Gewichtungen von Vualtoo berücksichtigen Elemente, Tabellen und Zellen, Strukturmerkmale, Überläufe, Inline-Stile, Verschachtelung und DOM-Lesezeit. Ab 70 Punkten wird Light gewählt, sonst Full. Höchstens 1.800 Elemente werden geprüft, Layoutwerte für die ersten 900. Es handelt sich weder um einen Bildschirmbreitenschalter noch um eine Zertifizierung der Barrierefreiheit.
+
+Mit `persistence: true` wird das Auto-Ergebnis je Host und Pfad 30 Tage unter `VUALTOO_MODE_PAGE::…` gespeichert. Mit `persistence: false` wird dieser Speicher weder gelesen noch geschrieben. Die Auswertung funktioniert auch ohne verfügbaren Speicher.
+
+`getResolvedMode()` liefert `full` oder `light`; `getDetectionDetails()` liefert Zähler, Punktzahl und Auswahl. Gespeicherte Ergebnisse tragen `fromStorage`. `getOptions().mode` behält die angeforderte Strategie (`auto`), während `state.mode` und das Konfigurations-JSON die ermittelte Leiste beschreiben. `forgetPageMode()` löscht nur das Auto-Ergebnis dieser Seite; danach mit `setMode("auto")` erneut auswerten.
+
+```js
+const tools = await Vualtoo.createVualtoo({ mode: 'auto', persistence: true });
+console.log(tools.getResolvedMode(), tools.getDetectionDetails());
+```
+
+Die erste Erstellung in Auto braucht keine zusätzliche Verschiebung. Eine erneute Auswertung mit `setMode("auto")` erfordert `Element.moveBefore`, damit Fokus und eingebettete Dokumente erhalten bleiben. Andernfalls erfolgt vor jeder Änderung der Fehler `VUALTOO_AUTO_REEVALUATION_UNSUPPORTED`; direkte Modi bleiben nutzbar.

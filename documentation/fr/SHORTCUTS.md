@@ -1,4 +1,4 @@
-# Raccourcis Vualtoo 0.4.5
+# Raccourcis Vualtoo 0.4.6
 
 Les commandes utilisent **Ctrl + Alt + Maj + touche**. Elles activent les contrôles du moteur Watoo présent, avec les mêmes états et limites que les boutons. La barre doit être ouverte. Une fonction indisponible ou désactivée ne peut pas être activée par son raccourci. Les commandes générales On/Off, Normale, Aide et fermeture restent utilisables lorsque les aides sont désactivées.
 
@@ -55,7 +55,7 @@ Les contrôles automatisés ne remplacent pas la recette visuelle ni la validati
 
 ## Licence et sources
 
-Le code de Vualtoo 0.4.5 est diffusé sous la [Mozilla Public License 2.0](../../LICENSE), sans exception personnalisée. La compatibilité avec les licences secondaires prévue par cette licence est conservée.
+Le code de Vualtoo 0.4.6 est diffusé sous la [Mozilla Public License 2.0](../../LICENSE), sans exception personnalisée. La compatibilité avec les licences secondaires prévue par cette licence est conservée.
 
 Les [sources modifiables et les instructions de reconstruction](../../source/README.md) sont incluses dans ce kit ; une archive source autonome accompagne les deux distributions. Lors d’une redistribution, conservez les mentions et donnez accès aux sources correspondant exactement au bundle distribué, y compris minifié.
 

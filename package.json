@@ -1,11 +1,11 @@
 {
   "name": "vualtoo",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/options.test.js tests/i18n.test.js",
+    "test": "node --test tests/options.test.js tests/i18n.test.js tests/auto-mode.test.js",
     "package": "node scripts/build.mjs && node scripts/package.mjs",
     "test:package": "node tests/package.mjs",
     "test:ruler-focus": "node --test tests/ruler-focus.mjs"

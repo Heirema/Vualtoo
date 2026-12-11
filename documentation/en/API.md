@@ -1,4 +1,4 @@
-# Vualtoo API 0.4.5 — development
+# Vualtoo API 0.4.6 — development
 
 ## Load the extension
 
@@ -63,7 +63,7 @@ Attribute names, JSON keys, technical values and codes are identical in all lang
 
 | Option | Values and effect |
 |---|---|
-| `mode` | `light` or `full`. Initial choice: Full, unless an applicable configuration or stored preference exists. |
+| `mode` | `auto`, `light` or `full`. Auto restores the page assessment; Full remains the initial choice when mode is omitted and no preference applies. |
 | `language` | `fr`, `en`, `de`, `es`, `ar`; regional tags are reduced to their language. English is the fallback. |
 | `persistence` | Boolean. First launch: `false`. `true` saves the current configuration and its changes in localStorage. `false` removes only this Vualtoo storage. A previously enabled preference is restored if the call does not explicitly set this option. |
 | `configuration` | A JSON string to apply again, using the schema below. Exported values are normalized by the current mode's engine. |
@@ -148,8 +148,23 @@ The ARIA information is shown once when the toolbar first opens, in both package
 
 ## License and source
 
-Vualtoo 0.4.5 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
+Vualtoo 0.4.6 code is distributed under the [Mozilla Public License 2.0](../../LICENSE), without a customized exception. The standard secondary-license compatibility is retained.
 
 The [editable source and rebuild instructions](../../source/README.md) are included in this kit; a standalone source archive accompanies both distributions. When redistributing, retain the notices and provide access to the exact corresponding source, including for minified bundles.
 
 The Health Icons eye is under CC0-1.0; jQuery retains its MIT license in the example using it. Read the [third-party notices](../../THIRD_PARTY_NOTICES.md). The MPL does not automatically cover the name, logo or website editorial content.
+
+## Auto selection: Full or Light
+
+Developers can request `mode: "auto"`. The engine uses the Vualtoo criteria and weights: node, table and cell counts, structural markers, overflow, inline styles, nesting depth and DOM scan time. Scores of 70 or higher select Light; otherwise Full. It scans at most 1,800 elements, with layout reads for the first 900. This is not a screen-width switch or an accessibility certification.
+
+With `persistence: true`, the Auto result is cached per host and path for 30 days under `VUALTOO_MODE_PAGE::…`. With `persistence: false`, this cache is neither read nor written; assessment remains available. Unavailable storage does not block the toolbar.
+
+`getResolvedMode()` returns `full` or `light`. `getDetectionDetails()` returns counters, score and branch; cached results carry `fromStorage`. `getOptions().mode` retains the requested policy (`auto`), while `state.mode` and configuration JSON describe the resolved toolbar. `forgetPageMode()` clears only this page’s Auto result; then call `setMode("auto")` to reassess.
+
+```js
+const tools = await Vualtoo.createVualtoo({ mode: 'auto', persistence: true });
+console.log(tools.getResolvedMode(), tools.getDetectionDetails());
+```
+
+Initial Auto creation needs no additional content movement. Reassessing an installed instance with `setMode("auto")` requires `Element.moveBefore` to preserve focus and embedded-document state. Without this primitive it refuses before mutation with `VUALTOO_AUTO_REEVALUATION_UNSUPPORTED`; explicit modes remain available.
